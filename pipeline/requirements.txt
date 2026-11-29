@@ -1,0 +1,4 @@
+pydeseq2==0.7.0
+pandas>=2.2
+numpy>=1.26
+requests>=2.31

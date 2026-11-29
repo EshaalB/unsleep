@@ -1,0 +1,1215 @@
+{
+ "alpha": 0.05,
+ "contrasts": [
+  {
+   "id": "sd3",
+   "block": "ctx",
+   "treated": "SD3",
+   "control": "HC3",
+   "label": "3 h sleep loss (cortex)",
+   "tested": 15266,
+   "sig": 2593,
+   "up": 1507,
+   "down": 1086,
+   "sig_lfc1": 132
+  },
+  {
+   "id": "sd5",
+   "block": "pfc",
+   "treated": "SD5",
+   "control": "HC5",
+   "label": "5 h sleep loss (prefrontal)",
+   "tested": 16230,
+   "sig": 5110,
+   "up": 2784,
+   "down": 2326,
+   "sig_lfc1": 250
+  },
+  {
+   "id": "sd6",
+   "block": "ctx",
+   "treated": "SD6",
+   "control": "HC6",
+   "label": "6 h sleep loss (cortex)",
+   "tested": 16044,
+   "sig": 5219,
+   "up": 2825,
+   "down": 2394,
+   "sig_lfc1": 253
+  },
+  {
+   "id": "rs2",
+   "block": "pfc",
+   "treated": "RS2",
+   "control": "HC7",
+   "label": "5 h loss + 2 h recovery sleep (prefrontal)",
+   "tested": 15643,
+   "sig": 2877,
+   "up": 1398,
+   "down": 1479,
+   "sig_lfc1": 73
+  },
+  {
+   "id": "rs6",
+   "block": "ctx",
+   "treated": "RS6",
+   "control": "HC12",
+   "label": "6 h loss + 6 h recovery sleep (cortex)",
+   "tested": 15063,
+   "sig": 2274,
+   "up": 1298,
+   "down": 976,
+   "sig_lfc1": 39
+  }
+ ],
+ "groups": {
+  "HC3": 3,
+  "SD3": 3,
+  "HC5": 5,
+  "SD5": 5,
+  "HC6": 5,
+  "SD6": 3,
+  "HC7": 5,
+  "RS2": 5,
+  "HC12": 5,
+  "RS6": 3
+ },
+ "early": {
+  "unaffected": 9882,
+  "persistent": 2187,
+  "rescued": 1866,
+  "unclear": 1018,
+  "na": 981,
+  "recovery": 685,
+  "overshoot": 5
+ },
+ "late": {
+  "unaffected": 8971,
+  "rescued": 2953,
+  "na": 1561,
+  "persistent": 1223,
+  "recovery": 924,
+  "unclear": 865,
+  "overshoot": 127
+ },
+ "replicated": 2691,
+ "nGenes": 16624,
+ "enrichment": {
+  "rescued_down": {
+   "n": 760,
+   "terms": [
+    {
+     "id": "GO:0042611",
+     "name": "MHC protein complex",
+     "source": "GO:CC",
+     "p": 0.0187,
+     "size": 21,
+     "hits": 7
+    }
+   ]
+  },
+  "rescued_up": {
+   "n": 1106,
+   "terms": [
+    {
+     "id": "GO:0006338",
+     "name": "chromatin remodeling",
+     "source": "GO:BP",
+     "p": 0.00315,
+     "size": 822,
+     "hits": 87
+    },
+    {
+     "id": "GO:0010608",
+     "name": "post-transcriptional regulation of gene expression",
+     "source": "GO:BP",
+     "p": 0.00487,
+     "size": 417,
+     "hits": 51
+    },
+    {
+     "id": "GO:0000932",
+     "name": "P-body",
+     "source": "GO:CC",
+     "p": 0.00558,
+     "size": 72,
+     "hits": 15
+    },
+    {
+     "id": "GO:0010629",
+     "name": "negative regulation of gene expression",
+     "source": "GO:BP",
+     "p": 0.00704,
+     "size": 842,
+     "hits": 87
+    },
+    {
+     "id": "GO:0006325",
+     "name": "chromatin organization",
+     "source": "GO:BP",
+     "p": 0.00874,
+     "size": 958,
+     "hits": 96
+    },
+    {
+     "id": "GO:0061097",
+     "name": "regulation of protein tyrosine kinase activity",
+     "source": "GO:BP",
+     "p": 0.0102,
+     "size": 17,
+     "hits": 7
+    },
+    {
+     "id": "GO:0035194",
+     "name": "regulatory ncRNA-mediated post-transcriptional gene silencing",
+     "source": "GO:BP",
+     "p": 0.011,
+     "size": 64,
+     "hits": 14
+    },
+    {
+     "id": "GO:0042059",
+     "name": "negative regulation of epidermal growth factor receptor signaling pathway",
+     "source": "GO:BP",
+     "p": 0.0218,
+     "size": 19,
+     "hits": 7
+    },
+    {
+     "id": "GO:0140993",
+     "name": "histone modifying activity",
+     "source": "GO:MF",
+     "p": 0.0246,
+     "size": 517,
+     "hits": 58
+    },
+    {
+     "id": "GO:0016441",
+     "name": "post-transcriptional gene silencing",
+     "source": "GO:BP",
+     "p": 0.0272,
+     "size": 70,
+     "hits": 14
+    },
+    {
+     "id": "GO:0042761",
+     "name": "very long-chain fatty acid biosynthetic process",
+     "source": "GO:BP",
+     "p": 0.0289,
+     "size": 10,
+     "hits": 5
+    },
+    {
+     "id": "GO:0035335",
+     "name": "peptidyl-tyrosine dephosphorylation",
+     "source": "GO:BP",
+     "p": 0.0289,
+     "size": 15,
+     "hits": 6
+    },
+    {
+     "id": "GO:0061157",
+     "name": "mRNA destabilization",
+     "source": "GO:BP",
+     "p": 0.0289,
+     "size": 71,
+     "hits": 14
+    },
+    {
+     "id": "GO:0042058",
+     "name": "regulation of epidermal growth factor receptor signaling pathway",
+     "source": "GO:BP",
+     "p": 0.0289,
+     "size": 48,
+     "hits": 11
+    },
+    {
+     "id": "GO:0043488",
+     "name": "regulation of mRNA stability",
+     "source": "GO:BP",
+     "p": 0.0289,
+     "size": 125,
+     "hits": 20
+    },
+    {
+     "id": "GO:1901185",
+     "name": "negative regulation of ERBB signaling pathway",
+     "source": "GO:BP",
+     "p": 0.0289,
+     "size": 20,
+     "hits": 7
+    },
+    {
+     "id": "GO:0045944",
+     "name": "positive regulation of transcription by RNA polymerase II",
+     "source": "GO:BP",
+     "p": 0.0289,
+     "size": 950,
+     "hits": 92
+    },
+    {
+     "id": "GO:0031047",
+     "name": "regulatory ncRNA-mediated gene silencing",
+     "source": "GO:BP",
+     "p": 0.0289,
+     "size": 115,
+     "hits": 19
+    },
+    {
+     "id": "GO:0032446",
+     "name": "protein modification by small protein conjugation",
+     "source": "GO:BP",
+     "p": 0.0331,
+     "size": 663,
+     "hits": 68
+    },
+    {
+     "id": "GO:0043687",
+     "name": "post-translational protein modification",
+     "source": "GO:BP",
+     "p": 0.0335,
+     "size": 798,
+     "hits": 79
+    },
+    {
+     "id": "GO:0036464",
+     "name": "cytoplasmic ribonucleoprotein granule",
+     "source": "GO:CC",
+     "p": 0.0337,
+     "size": 192,
+     "hits": 26
+    },
+    {
+     "id": "GO:0035770",
+     "name": "ribonucleoprotein granule",
+     "source": "GO:CC",
+     "p": 0.0337,
+     "size": 602,
+     "hits": 62
+    },
+    {
+     "id": "GO:0007167",
+     "name": "enzyme-linked receptor protein signaling pathway",
+     "source": "GO:BP",
+     "p": 0.0364,
+     "size": 764,
+     "hits": 76
+    },
+    {
+     "id": "GO:0035195",
+     "name": "miRNA-mediated post-transcriptional gene silencing",
+     "source": "GO:BP",
+     "p": 0.0367,
+     "size": 58,
+     "hits": 12
+    },
+    {
+     "id": "GO:0035329",
+     "name": "hippo signaling",
+     "source": "GO:BP",
+     "p": 0.0367,
+     "size": 50,
+     "hits": 11
+    }
+   ]
+  },
+  "persistent_down": {
+   "n": 1093,
+   "terms": [
+    {
+     "id": "REAC:R-MMU-191273",
+     "name": "Cholesterol biosynthesis",
+     "source": "REAC",
+     "p": 0.000321,
+     "size": 26,
+     "hits": 11
+    },
+    {
+     "id": "REAC:R-MMU-425407",
+     "name": "SLC-mediated transmembrane transport",
+     "source": "REAC",
+     "p": 0.0062,
+     "size": 175,
+     "hits": 28
+    },
+    {
+     "id": "GO:0015291",
+     "name": "secondary active transmembrane transporter activity",
+     "source": "GO:MF",
+     "p": 0.00955,
+     "size": 197,
+     "hits": 31
+    }
+   ]
+  },
+  "persistent_up": {
+   "n": 1094,
+   "terms": [
+    {
+     "id": "KEGG:04141",
+     "name": "Protein processing in endoplasmic reticulum",
+     "source": "KEGG",
+     "p": 4.47e-07,
+     "size": 162,
+     "hits": 34
+    },
+    {
+     "id": "GO:0006457",
+     "name": "protein folding",
+     "source": "GO:BP",
+     "p": 7.8e-06,
+     "size": 115,
+     "hits": 28
+    },
+    {
+     "id": "GO:0009725",
+     "name": "response to hormone",
+     "source": "GO:BP",
+     "p": 0.000185,
+     "size": 680,
+     "hits": 80
+    },
+    {
+     "id": "GO:0048545",
+     "name": "response to steroid hormone",
+     "source": "GO:BP",
+     "p": 0.000321,
+     "size": 245,
+     "hits": 38
+    },
+    {
+     "id": "GO:0140534",
+     "name": "endoplasmic reticulum protein-containing complex",
+     "source": "GO:CC",
+     "p": 0.000407,
+     "size": 104,
+     "hits": 22
+    },
+    {
+     "id": "GO:0003756",
+     "name": "protein disulfide isomerase activity",
+     "source": "GO:MF",
+     "p": 0.000596,
+     "size": 15,
+     "hits": 8
+    },
+    {
+     "id": "GO:0016864",
+     "name": "intramolecular oxidoreductase activity, transposing S-S bonds",
+     "source": "GO:MF",
+     "p": 0.000596,
+     "size": 15,
+     "hits": 8
+    },
+    {
+     "id": "GO:0071495",
+     "name": "cellular response to endogenous stimulus",
+     "source": "GO:BP",
+     "p": 0.000844,
+     "size": 976,
+     "hits": 101
+    },
+    {
+     "id": "GO:0043066",
+     "name": "negative regulation of apoptotic process",
+     "source": "GO:BP",
+     "p": 0.00137,
+     "size": 678,
+     "hits": 75
+    },
+    {
+     "id": "GO:1901698",
+     "name": "response to nitrogen compound",
+     "source": "GO:BP",
+     "p": 0.00146,
+     "size": 751,
+     "hits": 81
+    },
+    {
+     "id": "GO:0035966",
+     "name": "response to topologically incorrect protein",
+     "source": "GO:BP",
+     "p": 0.00153,
+     "size": 127,
+     "hits": 23
+    },
+    {
+     "id": "GO:0032870",
+     "name": "cellular response to hormone stimulus",
+     "source": "GO:BP",
+     "p": 0.00172,
+     "size": 511,
+     "hits": 60
+    },
+    {
+     "id": "GO:0006986",
+     "name": "response to unfolded protein",
+     "source": "GO:BP",
+     "p": 0.00175,
+     "size": 111,
+     "hits": 21
+    },
+    {
+     "id": "GO:0051668",
+     "name": "localization within membrane",
+     "source": "GO:BP",
+     "p": 0.00181,
+     "size": 570,
+     "hits": 65
+    },
+    {
+     "id": "GO:0043069",
+     "name": "negative regulation of programmed cell death",
+     "source": "GO:BP",
+     "p": 0.00187,
+     "size": 712,
+     "hits": 77
+    },
+    {
+     "id": "GO:0140662",
+     "name": "ATP-dependent protein folding chaperone",
+     "source": "GO:MF",
+     "p": 0.00212,
+     "size": 28,
+     "hits": 10
+    },
+    {
+     "id": "GO:0044183",
+     "name": "protein folding chaperone",
+     "source": "GO:MF",
+     "p": 0.0025,
+     "size": 55,
+     "hits": 14
+    },
+    {
+     "id": "GO:0051082",
+     "name": "unfolded protein binding",
+     "source": "GO:MF",
+     "p": 0.00251,
+     "size": 63,
+     "hits": 15
+    },
+    {
+     "id": "GO:0009628",
+     "name": "response to abiotic stimulus",
+     "source": "GO:BP",
+     "p": 0.00254,
+     "size": 925,
+     "hits": 94
+    },
+    {
+     "id": "GO:0009755",
+     "name": "hormone-mediated signaling pathway",
+     "source": "GO:BP",
+     "p": 0.00308,
+     "size": 162,
+     "hits": 26
+    },
+    {
+     "id": "GO:0040008",
+     "name": "regulation of growth",
+     "source": "GO:BP",
+     "p": 0.00396,
+     "size": 461,
+     "hits": 54
+    },
+    {
+     "id": "GO:0072657",
+     "name": "protein localization to membrane",
+     "source": "GO:BP",
+     "p": 0.00421,
+     "size": 395,
+     "hits": 48
+    },
+    {
+     "id": "KEGG:04068",
+     "name": "FoxO signaling pathway",
+     "source": "KEGG",
+     "p": 0.0056,
+     "size": 120,
+     "hits": 21
+    },
+    {
+     "id": "GO:0034330",
+     "name": "cell junction organization",
+     "source": "GO:BP",
+     "p": 0.00737,
+     "size": 709,
+     "hits": 74
+    },
+    {
+     "id": "GO:0005788",
+     "name": "endoplasmic reticulum lumen",
+     "source": "GO:CC",
+     "p": 0.00749,
+     "size": 108,
+     "hits": 19
+    }
+   ]
+  },
+  "recovery_down": {
+   "n": 382,
+   "terms": []
+  },
+  "recovery_up": {
+   "n": 303,
+   "terms": [
+    {
+     "id": "REAC:R-MMU-5368287",
+     "name": "Mitochondrial translation",
+     "source": "REAC",
+     "p": 0.000793,
+     "size": 83,
+     "hits": 10
+    },
+    {
+     "id": "REAC:R-MMU-5419276",
+     "name": "Mitochondrial translation termination",
+     "source": "REAC",
+     "p": 0.000793,
+     "size": 82,
+     "hits": 10
+    },
+    {
+     "id": "REAC:R-MMU-5389840",
+     "name": "Mitochondrial translation elongation",
+     "source": "REAC",
+     "p": 0.00295,
+     "size": 80,
+     "hits": 9
+    },
+    {
+     "id": "GO:0098798",
+     "name": "mitochondrial protein-containing complex",
+     "source": "GO:CC",
+     "p": 0.00569,
+     "size": 164,
+     "hits": 13
+    },
+    {
+     "id": "GO:0000313",
+     "name": "organellar ribosome",
+     "source": "GO:CC",
+     "p": 0.00601,
+     "size": 88,
+     "hits": 9
+    },
+    {
+     "id": "GO:0005761",
+     "name": "mitochondrial ribosome",
+     "source": "GO:CC",
+     "p": 0.00601,
+     "size": 88,
+     "hits": 9
+    },
+    {
+     "id": "GO:1990904",
+     "name": "ribonucleoprotein complex",
+     "source": "GO:CC",
+     "p": 0.0163,
+     "size": 600,
+     "hits": 25
+    },
+    {
+     "id": "GO:0005759",
+     "name": "mitochondrial matrix",
+     "source": "GO:CC",
+     "p": 0.0462,
+     "size": 337,
+     "hits": 16
+    },
+    {
+     "id": "GO:0005743",
+     "name": "mitochondrial inner membrane",
+     "source": "GO:CC",
+     "p": 0.0494,
+     "size": 484,
+     "hits": 20
+    }
+   ]
+  },
+  "unclear_down": {
+   "n": 451,
+   "terms": []
+  },
+  "unclear_up": {
+   "n": 567,
+   "terms": [
+    {
+     "id": "GO:0000785",
+     "name": "chromatin",
+     "source": "GO:CC",
+     "p": 0.000254,
+     "size": 573,
+     "hits": 42
+    },
+    {
+     "id": "GO:0070603",
+     "name": "SWI/SNF superfamily-type complex",
+     "source": "GO:CC",
+     "p": 0.0046,
+     "size": 82,
+     "hits": 11
+    },
+    {
+     "id": "GO:0045211",
+     "name": "postsynaptic membrane",
+     "source": "GO:CC",
+     "p": 0.00564,
+     "size": 285,
+     "hits": 23
+    },
+    {
+     "id": "GO:0000118",
+     "name": "histone deacetylase complex",
+     "source": "GO:CC",
+     "p": 0.00743,
+     "size": 61,
+     "hits": 9
+    },
+    {
+     "id": "GO:1904949",
+     "name": "ATPase complex",
+     "source": "GO:CC",
+     "p": 0.0129,
+     "size": 111,
+     "hits": 12
+    },
+    {
+     "id": "GO:0005730",
+     "name": "nucleolus",
+     "source": "GO:CC",
+     "p": 0.0129,
+     "size": 911,
+     "hits": 51
+    },
+    {
+     "id": "GO:0097060",
+     "name": "synaptic membrane",
+     "source": "GO:CC",
+     "p": 0.0384,
+     "size": 399,
+     "hits": 26
+    },
+    {
+     "id": "GO:0016514",
+     "name": "SWI/SNF complex",
+     "source": "GO:CC",
+     "p": 0.0423,
+     "size": 26,
+     "hits": 5
+    }
+   ]
+  },
+  "core_persistent": {
+   "n": 398,
+   "terms": [
+    {
+     "id": "KEGG:04141",
+     "name": "Protein processing in endoplasmic reticulum",
+     "source": "KEGG",
+     "p": 0.000536,
+     "size": 162,
+     "hits": 16
+    },
+    {
+     "id": "GO:0005788",
+     "name": "endoplasmic reticulum lumen",
+     "source": "GO:CC",
+     "p": 0.00471,
+     "size": 108,
+     "hits": 12
+    },
+    {
+     "id": "GO:0140534",
+     "name": "endoplasmic reticulum protein-containing complex",
+     "source": "GO:CC",
+     "p": 0.00488,
+     "size": 104,
+     "hits": 11
+    },
+    {
+     "id": "GO:0005615",
+     "name": "extracellular space",
+     "source": "GO:CC",
+     "p": 0.00488,
+     "size": 677,
+     "hits": 34
+    },
+    {
+     "id": "KEGG:05163",
+     "name": "Human cytomegalovirus infection",
+     "source": "KEGG",
+     "p": 0.0296,
+     "size": 198,
+     "hits": 14
+    },
+    {
+     "id": "KEGG:05140",
+     "name": "Leishmaniasis",
+     "source": "KEGG",
+     "p": 0.0296,
+     "size": 61,
+     "hits": 7
+    },
+    {
+     "id": "KEGG:05205",
+     "name": "Proteoglycans in cancer",
+     "source": "KEGG",
+     "p": 0.0296,
+     "size": 186,
+     "hits": 13
+    },
+    {
+     "id": "KEGG:05165",
+     "name": "Human papillomavirus infection",
+     "source": "KEGG",
+     "p": 0.0296,
+     "size": 305,
+     "hits": 18
+    },
+    {
+     "id": "KEGG:05219",
+     "name": "Bladder cancer",
+     "source": "KEGG",
+     "p": 0.0296,
+     "size": 37,
+     "hits": 6
+    },
+    {
+     "id": "GO:0006457",
+     "name": "protein folding",
+     "source": "GO:BP",
+     "p": 0.0324,
+     "size": 115,
+     "hits": 11
+    },
+    {
+     "id": "GO:0061517",
+     "name": "macrophage proliferation",
+     "source": "GO:BP",
+     "p": 0.0324,
+     "size": 11,
+     "hits": 4
+    },
+    {
+     "id": "GO:0050808",
+     "name": "synapse organization",
+     "source": "GO:BP",
+     "p": 0.0324,
+     "size": 521,
+     "hits": 27
+    },
+    {
+     "id": "GO:0098792",
+     "name": "xenophagy",
+     "source": "GO:BP",
+     "p": 0.0324,
+     "size": 11,
+     "hits": 4
+    },
+    {
+     "id": "GO:0048638",
+     "name": "regulation of developmental growth",
+     "source": "GO:BP",
+     "p": 0.0324,
+     "size": 258,
+     "hits": 18
+    },
+    {
+     "id": "GO:0040008",
+     "name": "regulation of growth",
+     "source": "GO:BP",
+     "p": 0.0324,
+     "size": 461,
+     "hits": 25
+    },
+    {
+     "id": "GO:0044706",
+     "name": "multi-multicellular organism process",
+     "source": "GO:BP",
+     "p": 0.0324,
+     "size": 158,
+     "hits": 13
+    },
+    {
+     "id": "GO:0044703",
+     "name": "multi-organism reproductive process",
+     "source": "GO:BP",
+     "p": 0.0324,
+     "size": 156,
+     "hits": 13
+    },
+    {
+     "id": "GO:0007565",
+     "name": "female pregnancy",
+     "source": "GO:BP",
+     "p": 0.0324,
+     "size": 137,
+     "hits": 12
+    },
+    {
+     "id": "GO:0090630",
+     "name": "activation of GTPase activity",
+     "source": "GO:BP",
+     "p": 0.0324,
+     "size": 21,
+     "hits": 5
+    },
+    {
+     "id": "GO:0098760",
+     "name": "response to interleukin-7",
+     "source": "GO:BP",
+     "p": 0.0324,
+     "size": 21,
+     "hits": 5
+    },
+    {
+     "id": "GO:0045121",
+     "name": "membrane raft",
+     "source": "GO:CC",
+     "p": 0.0361,
+     "size": 235,
+     "hits": 15
+    },
+    {
+     "id": "GO:0098857",
+     "name": "membrane microdomain",
+     "source": "GO:CC",
+     "p": 0.0361,
+     "size": 237,
+     "hits": 15
+    },
+    {
+     "id": "GO:0031115",
+     "name": "negative regulation of microtubule polymerization",
+     "source": "GO:BP",
+     "p": 0.0364,
+     "size": 13,
+     "hits": 4
+    },
+    {
+     "id": "GO:0051050",
+     "name": "positive regulation of transport",
+     "source": "GO:BP",
+     "p": 0.0382,
+     "size": 617,
+     "hits": 30
+    },
+    {
+     "id": "GO:0009725",
+     "name": "response to hormone",
+     "source": "GO:BP",
+     "p": 0.0382,
+     "size": 680,
+     "hits": 32
+    }
+   ]
+  },
+  "late_persistent_down": {
+   "n": 494,
+   "terms": []
+  },
+  "late_persistent_up": {
+   "n": 729,
+   "terms": [
+    {
+     "id": "GO:0034330",
+     "name": "cell junction organization",
+     "source": "GO:BP",
+     "p": 6.17e-21,
+     "size": 706,
+     "hits": 99
+    },
+    {
+     "id": "GO:0050808",
+     "name": "synapse organization",
+     "source": "GO:BP",
+     "p": 7.91e-20,
+     "size": 519,
+     "hits": 81
+    },
+    {
+     "id": "GO:0098978",
+     "name": "glutamatergic synapse",
+     "source": "GO:CC",
+     "p": 3.82e-17,
+     "size": 608,
+     "hits": 82
+    },
+    {
+     "id": "GO:0098794",
+     "name": "postsynapse",
+     "source": "GO:CC",
+     "p": 3.82e-17,
+     "size": 775,
+     "hits": 95
+    },
+    {
+     "id": "GO:0099572",
+     "name": "postsynaptic specialization",
+     "source": "GO:CC",
+     "p": 5.48e-14,
+     "size": 362,
+     "hits": 56
+    },
+    {
+     "id": "GO:0014069",
+     "name": "postsynaptic density",
+     "source": "GO:CC",
+     "p": 5.78e-14,
+     "size": 330,
+     "hits": 53
+    },
+    {
+     "id": "GO:0036477",
+     "name": "somatodendritic compartment",
+     "source": "GO:CC",
+     "p": 2.97e-13,
+     "size": 699,
+     "hits": 81
+    },
+    {
+     "id": "GO:0032279",
+     "name": "asymmetric synapse",
+     "source": "GO:CC",
+     "p": 2.97e-13,
+     "size": 345,
+     "hits": 53
+    },
+    {
+     "id": "GO:0098984",
+     "name": "neuron to neuron synapse",
+     "source": "GO:CC",
+     "p": 3.4e-13,
+     "size": 382,
+     "hits": 56
+    },
+    {
+     "id": "GO:0034329",
+     "name": "cell junction assembly",
+     "source": "GO:BP",
+     "p": 3.66e-13,
+     "size": 396,
+     "hits": 59
+    },
+    {
+     "id": "GO:0030425",
+     "name": "dendrite",
+     "source": "GO:CC",
+     "p": 3.09e-12,
+     "size": 506,
+     "hits": 64
+    },
+    {
+     "id": "GO:0097447",
+     "name": "dendritic tree",
+     "source": "GO:CC",
+     "p": 3.15e-12,
+     "size": 507,
+     "hits": 64
+    },
+    {
+     "id": "GO:0099536",
+     "name": "synaptic signaling",
+     "source": "GO:BP",
+     "p": 5.95e-11,
+     "size": 623,
+     "hits": 72
+    },
+    {
+     "id": "GO:0099537",
+     "name": "trans-synaptic signaling",
+     "source": "GO:BP",
+     "p": 6.61e-11,
+     "size": 598,
+     "hits": 70
+    },
+    {
+     "id": "GO:0007268",
+     "name": "chemical synaptic transmission",
+     "source": "GO:BP",
+     "p": 7.46e-11,
+     "size": 589,
+     "hits": 69
+    },
+    {
+     "id": "GO:0098916",
+     "name": "anterograde trans-synaptic signaling",
+     "source": "GO:BP",
+     "p": 7.46e-11,
+     "size": 589,
+     "hits": 69
+    },
+    {
+     "id": "GO:0007416",
+     "name": "synapse assembly",
+     "source": "GO:BP",
+     "p": 7.61e-11,
+     "size": 234,
+     "hits": 40
+    },
+    {
+     "id": "GO:0097060",
+     "name": "synaptic membrane",
+     "source": "GO:CC",
+     "p": 1.51e-10,
+     "size": 395,
+     "hits": 52
+    },
+    {
+     "id": "GO:0007267",
+     "name": "cell-cell signaling",
+     "source": "GO:BP",
+     "p": 7.27e-10,
+     "size": 900,
+     "hits": 88
+    },
+    {
+     "id": "GO:0050804",
+     "name": "modulation of chemical synaptic transmission",
+     "source": "GO:BP",
+     "p": 8.52e-10,
+     "size": 436,
+     "hits": 55
+    },
+    {
+     "id": "GO:0099177",
+     "name": "regulation of trans-synaptic signaling",
+     "source": "GO:BP",
+     "p": 8.98e-10,
+     "size": 437,
+     "hits": 55
+    },
+    {
+     "id": "GO:0050803",
+     "name": "regulation of synapse structure or activity",
+     "source": "GO:BP",
+     "p": 1.57e-09,
+     "size": 306,
+     "hits": 44
+    },
+    {
+     "id": "GO:0045211",
+     "name": "postsynaptic membrane",
+     "source": "GO:CC",
+     "p": 5.38e-09,
+     "size": 283,
+     "hits": 40
+    },
+    {
+     "id": "GO:0050807",
+     "name": "regulation of synapse organization",
+     "source": "GO:BP",
+     "p": 1.15e-08,
+     "size": 302,
+     "hits": 42
+    },
+    {
+     "id": "GO:0099173",
+     "name": "postsynapse organization",
+     "source": "GO:BP",
+     "p": 2.73e-08,
+     "size": 240,
+     "hits": 36
+    }
+   ]
+  }
+ },
+ "shards": 64,
+ "gse211088_overlap_r": 0.9999,
+ "findings": {
+  "dose": [
+   {
+    "id": "sd3",
+    "hours": 3,
+    "pct": 17.0
+   },
+   {
+    "id": "sd5",
+    "hours": 5,
+    "pct": 31.5
+   },
+   {
+    "id": "sd6",
+    "hours": 6,
+    "pct": 32.5
+   }
+  ],
+  "replication": {
+   "n": 2691,
+   "of": 5079,
+   "odds": 3.91,
+   "p": 3.9e-317,
+   "sameDirection": 98.5
+  },
+  "recovery_early": {
+   "n": 5076,
+   "persistent": 43.1,
+   "rescued": 36.8,
+   "unclear": 20.1,
+   "overshoot": 0.1
+  },
+  "recovery_late": {
+   "n": 5168,
+   "rescued": 57.1,
+   "persistent": 23.7,
+   "unclear": 16.7,
+   "overshoot": 2.5
+  },
+  "effect_size": {
+   "bins": [
+    {
+     "label": "< 1.2x",
+     "n": 1990,
+     "persistent": 32.1,
+     "rescued": 39.9
+    },
+    {
+     "label": "1.2-1.4x",
+     "n": 1990,
+     "persistent": 48.5,
+     "rescued": 34.2
+    },
+    {
+     "label": "1.4-2x",
+     "n": 880,
+     "persistent": 52.0,
+     "rescued": 35.7
+    },
+    {
+     "label": "> 2x",
+     "n": 216,
+     "persistent": 57.4,
+     "rescued": 35.2
+    }
+   ],
+   "p": 6.8e-21,
+   "medianRescued": 0.271,
+   "medianPersistent": 0.338
+  },
+  "direction": {
+   "downPersistent": 47.4,
+   "upPersistent": 39.5,
+   "odds": 1.45,
+   "p": 4e-09
+  },
+  "core_persistent": {
+   "n": 398,
+   "top": [
+    "Pdia6",
+    "Mfsd2a",
+    "Htra1",
+    "Hspa8",
+    "Mdga1",
+    "Paqr8",
+    "Plekhg4",
+    "Cdkn1a",
+    "Ociad2",
+    "Stip1",
+    "Hsph1",
+    "Calr"
+   ]
+  }
+ }
+}

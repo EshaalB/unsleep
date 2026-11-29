@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+/*
+  Design tokens. Two themes built from one token set:
+  night (default) = the sleepless night, day = the morning after.
+  Fate colours come from the viridis ramp (colour-blind safe), nudged for contrast on each background.
+*/
+:root,
+:root[data-theme="night"] {
+  --bg: #0a0c16;
+  --bg-2: #10132080;
+  --surface: #121527;
+  --ink: #ebe7dc;
+  --ink-2: #a9abbb;
+  --ink-3: #8a8da3;
+  --line: #242842;
+  --line-2: #33385a;
+  --accent: #fde725;
+  --cell: #1a1e33;
+  --up: #f0913a;
+  --down: #6f8ff7;
+  --track-wake: #fde72533;
+  --track-sleep: #6f8ff733;
+
+  --fate-rescued: #5ec962;
+  --fate-unclear: #a98bd8;
+  --fate-persistent: #fde725;
+  --fate-overshoot: #ff6f61;
+  --fate-recovery: #5d9cff;
+  --fate-unaffected: #2d3250;
+  --fate-na: #1c1f33;
+  color-scheme: dark;
+}
+
+:root[data-theme="day"] {
+  --bg: #f3efe6;
+  --bg-2: #ebe5d880;
+  --surface: #fbf9f4;
+  --ink: #191b29;
+  --ink-2: #4f5165;
+  --ink-3: #6e7084;
+  --line: #ddd6c6;
+  --line-2: #c9c0ad;
+  --accent: #8a6d00;
+  --cell: #ebe5d8;
+  --up: #c4580f;
+  --down: #2f55d4;
+  --track-wake: #c4980033;
+  --track-sleep: #2f55d433;
+
+  --fate-rescued: #23893a;
+  --fate-unclear: #7a55b8;
+  --fate-persistent: #b88f00;
+  --fate-overshoot: #d6402f;
+  --fate-recovery: #2f63d6;
+  --fate-unaffected: #d3ccbc;
+  --fate-na: #e6e0d3;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-accent: var(--accent);
+  --color-rescued: var(--fate-rescued);
+  --color-unclear: var(--fate-unclear);
+  --color-persistent: var(--fate-persistent);
+  --color-overshoot: var(--fate-overshoot);
+  --color-recovery: var(--fate-recovery);
+  --color-unaffected: var(--fate-unaffected);
+  --color-up: var(--up);
+  --color-down: var(--down);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-serif);
+}
+
+html {
+  background: var(--bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  transition: background-color 600ms ease, color 600ms ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* range input styled once, used by the night scrubber and threshold lab */
+input[type="range"].range {
+  appearance: none;
+  background: transparent;
+  width: 100%;
+  height: 28px;
+  cursor: pointer;
+}
+input[type="range"].range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--line-2);
+}
+input[type="range"].range::-moz-range-track {
+  height: 2px;
+  background: var(--line-2);
+}
+input[type="range"].range::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -7px;
+  border-radius: 999px;
+  background: var(--ink);
+  border: 3px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+input[type="range"].range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--ink);
+  border: 3px solid var(--bg);
+}
+input[type="range"].range:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  body {
+    transition: none;
+  }
+}
