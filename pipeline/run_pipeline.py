@@ -142,7 +142,32 @@ def gprofiler_post(endpoint: str, payload: dict) -> list[dict]:
     r = requests.post(f"{GPROFILER}/{endpoint}/", json=payload, timeout=300,
                       headers={"User-Agent": "unsleep-pipeline"})
     r.raise_for_status()
-    return r.json()["result"]
+    body = r.json()
+    # remember which Ensembl/GO release g:Profiler answered from (provenance)
+    version = body.get("meta", {}).get("version")
+    if version:
+        (CACHE / "gprofiler_version.txt").write_text(version)
+    return body["result"]
+
+
+def provenance() -> dict:
+    """Everything needed to reproduce (or audit) this exact run."""
+    import platform
+    from datetime import date
+    from importlib.metadata import version
+
+    gp = CACHE / "gprofiler_version.txt"
+    return {
+        "date": date.today().isoformat(),
+        "python": platform.python_version(),
+        "packages": {p: version(p) for p in ["pydeseq2", "anndata", "numpy", "pandas", "scipy", "scikit-learn"]},
+        "inputs": {name: hashlib.md5((RAW / name).read_bytes()).hexdigest() for name in GEO_FILES},
+        "gprofiler": gp.read_text() if gp.exists() else "unknown",
+        "parameters": {"alpha": ALPHA, "min_count": MIN_COUNT, "min_samples": MIN_SAMPLES,
+                       "design": "~group, fit per batch", "test": "Wald, Benjamini-Hochberg",
+                       "rescue_rule": "padj_RS >= alpha and |LFC_RS| <= 0.5*|LFC_SD|",
+                       "enrichment": "g:GOSt ORA, GO:BP/CC/MF + KEGG + Reactome, custom background, BH-FDR, term size 10-1000"},
+    }
 
 
 def annotate(ids: list[str]) -> pd.DataFrame:
@@ -381,6 +406,7 @@ def main():
     for i, data in shards.items():
         (WEB_DATA / "genes" / f"{i}.json").write_text(json.dumps(data, separators=(",", ":")))
 
+    prov = provenance()
     summary = {
         "alpha": ALPHA,
         "contrasts": [{"id": c, "block": b, "treated": tr, "control": ct, "label": lab,
@@ -395,8 +421,10 @@ def main():
         "shards": N_SHARDS,
         "gse211088_overlap_r": overlap_r,
         "findings": findings,
+        "provenance": prov,
     }
     (WEB_DATA / "summary.json").write_text(json.dumps(summary, indent=1))
+    (RESULTS / "run_manifest.json").write_text(json.dumps(prov, indent=1))
     print("Wrote", WEB_DATA)
 
 

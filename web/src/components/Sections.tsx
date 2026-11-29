@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { Fragment, useMemo } from "react";
 import { countFates, FATE_INFO, type Fate } from "@/lib/classify";
 import { Say, useStore } from "@/lib/store";
 
@@ -309,17 +309,64 @@ const CAVEATS = [
 
 export function Method() {
   return (
-    <ol className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-      {STEPS.map((s) => (
-        <li key={s.k} className="flex flex-col gap-2 bg-bg p-6">
-          <div className="flex items-baseline gap-3">
-            <span className="font-mono text-xs text-ink-3">{s.k}</span>
-            <span className="font-display text-2xl text-ink">{s.t}</span>
-          </div>
-          <p className="text-sm leading-relaxed text-ink-2"><Say plain={s.plain} sci={s.sci} /></p>
-        </li>
-      ))}
-    </ol>
+    <div className="flex flex-col gap-14">
+      <ol className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+        {STEPS.map((s) => (
+          <li key={s.k} className="flex flex-col gap-2 bg-bg p-6">
+            <div className="flex items-baseline gap-3">
+              <span className="font-mono text-xs text-ink-3">{s.k}</span>
+              <span className="font-display text-2xl text-ink">{s.t}</span>
+            </div>
+            <p className="text-sm leading-relaxed text-ink-2"><Say plain={s.plain} sci={s.sci} /></p>
+          </li>
+        ))}
+      </ol>
+      <Reproducibility />
+    </div>
+  );
+}
+
+function Reproducibility() {
+  const { summary } = useStore();
+  const pv = summary?.provenance;
+  return (
+    <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+      <div className="flex flex-col gap-3">
+        <h3 className="font-display text-3xl text-ink"><Say plain="Can someone else get the same answer?" sci="Reproducibility" /></h3>
+        <p className="leading-relaxed text-ink-2">
+          <Say
+            plain="Yes. One command downloads the raw data and redoes every step. Running it again from scratch produced a byte-for-byte identical gene table."
+            sci="Single entry point (run_pipeline.py) from raw GEO counts; pinned dependencies; deterministic. A full recomputation reproduced classified_genes.csv with an identical MD5."
+          />
+        </p>
+        <pre className="overflow-x-auto rounded-lg border border-line bg-surface p-4 font-mono text-xs leading-relaxed text-ink-2">
+{`git clone github.com/EshaalB/unsleep
+cd unsleep/pipeline
+pip install -r requirements.txt
+python run_pipeline.py`}
+        </pre>
+      </div>
+      {pv ? (
+        <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 self-start border-t border-line pt-4 font-mono text-xs">
+          <dt className="text-ink-3">input</dt>
+          <dd className="break-all text-ink-2">GSE237419 counts · md5 {pv.inputs["GSE237419_counts.txt.gz"]}</dd>
+          <dt className="text-ink-3">python</dt>
+          <dd className="text-ink-2">{pv.python}</dd>
+          <dt className="text-ink-3">packages</dt>
+          <dd className="text-ink-2">{Object.entries(pv.packages).map(([k, v]) => `${k} ${v}`).join(" · ")}</dd>
+          <dt className="text-ink-3">annotation</dt>
+          <dd className="text-ink-2">g:Profiler {pv.gprofiler}</dd>
+          {Object.entries(pv.parameters).map(([k, v]) => (
+            <Fragment key={k}>
+              <dt className="text-ink-3">{k.replace(/_/g, " ")}</dt>
+              <dd className="text-ink-2">{String(v)}</dd>
+            </Fragment>
+          ))}
+          <dt className="text-ink-3">run</dt>
+          <dd className="text-ink-2">{pv.date}</dd>
+        </dl>
+      ) : <div />}
+    </div>
   );
 }
 

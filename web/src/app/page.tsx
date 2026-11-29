@@ -26,16 +26,16 @@ export default function Home() {
 
         <section id="question" className="scroll-mt-20">
           <SectionHead
-            kicker="01 · Problem, questions & data"
-            plain={{ title: "What we wanted to find out", body: "One problem, three questions, and the public data used to answer them." }}
-            sci={{ title: "Problem statement & research questions", body: "Each research question is answered with a statistic in section 04." }}
+            kicker="01 · Background & data"
+            plain={{ title: "What we wanted to find out", body: "What science already knows, the gap, three questions, and the public data used to answer them." }}
+            sci={{ title: "Background, problem & research questions", body: "Prior work, the open question, RQ1–RQ3 (each answered with a statistic in section 04), and the dataset." }}
           />
           <Question />
         </section>
 
         <section id="method" className="scroll-mt-20">
           <SectionHead
-            kicker="02 · Method"
+            kicker="02 · Methods & reproducibility"
             plain={{ title: "How it was made", body: "Raw public data in, a fast website out, with no server doing maths while you browse." }}
             sci={{ title: "Pipeline", body: "Reproducible from raw GEO counts with one script: pipeline/run_pipeline.py." }}
           />
@@ -44,7 +44,7 @@ export default function Home() {
 
         <section id="fates" className="scroll-mt-20">
           <SectionHead
-            kicker="03 · Results · the four fates"
+            kicker="03 · Analysis · the four fates"
             plain={{ title: "Every gene ends the night in one of four places", body: "Each gene is compared with sleeping mice from the same time of day: once after sleep loss, and again after catch-up sleep. Click a gene to follow it." }}
             sci={{ title: "Classification at 2 h recovery sleep (PFC)", body: "SD5 vs HC5 and RS2 vs HC7, FDR < α. Counts update with the threshold lab." }}
           />
@@ -53,7 +53,7 @@ export default function Home() {
 
         <section id="findings" className="scroll-mt-20">
           <SectionHead
-            kicker="04 · Results · answering the questions"
+            kicker="04 · Analysis & interpretation"
             plain={{ title: "What we found", body: "One answer per question, each with the number that backs it up." }}
             sci={{ title: "Answers to RQ1–RQ3", body: "All statistics are computed in the pipeline (compute_findings) and exported to summary.json." }}
           />
@@ -62,7 +62,7 @@ export default function Home() {
 
         <section id="pathways" className="scroll-mt-20">
           <SectionHead
-            kicker="05 · Results · checking our work"
+            kicker="05 · Analysis · validation against the paper"
             plain={{ title: "What the gene groups actually do", body: "Genes work in teams. Asking which teams are over-represented in each group tells us what sleep is repairing, and lets us check our work against the published study." }}
             sci={{ title: "Enrichment vs. published results", body: "g:Profiler ORA per fate × direction; background = tested genes. Our main correctness check is agreement with Popescu et al., Physiol Genomics 2025." }}
           />
@@ -71,7 +71,7 @@ export default function Home() {
 
         <section id="explorer" className="scroll-mt-20">
           <SectionHead
-            kicker="06 · Explore"
+            kicker="06 · Visuals · explore any gene"
             plain={{ title: "Look up any gene", body: "Search by mouse or human gene name. The plot shows every gene at once; the card shows one gene's whole night." }}
             sci={{ title: "Gene-level explorer", body: "Volcano (Canvas, 16k points) and gene card are linked; click any point. Mouse or human (ortholog) symbols accepted." }}
           />
@@ -95,7 +95,7 @@ export default function Home() {
 
         <section id="thresholds" className="scroll-mt-20">
           <SectionHead
-            kicker="07 · Thresholds"
+            kicker="07 · Visuals · thresholds"
             plain={{ title: "How sure is sure?", body: "Every result depends on where you draw the line. Move it and watch the gene groups change." }}
             sci={{ title: "Sensitivity to α and fold-change cutoffs", body: "Classification is recomputed client-side; the volcano, heatmap and counts all follow." }}
           />

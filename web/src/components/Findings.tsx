@@ -180,6 +180,61 @@ export function Findings() {
           <Say plain="See how this compares with the original paper ↓" sci="Full enrichment vs. Popescu et al. 2025 ↓" />
         </a>
       </Answer>
+
+      <Interpretation />
     </div>
+  );
+}
+
+const READINGS = [
+  {
+    tag: "Fast genes reset fast",
+    plain: "The genes sleep fixes first are 'activity alarms' like Arc and Fos. They react to how busy the brain is, so once the brain rests, they quiet down within hours.",
+    sci: "Rescued set is dominated by activity-dependent immediate-early genes (Arc, Fos, Nr4a1) and chromatin regulators: rapid-turnover transcripts that track neuronal activity rather than accumulated damage.",
+  },
+  {
+    tag: "Slow repairs take longer",
+    plain: "What stays broken is slow, heavy-duty work: fixing damaged proteins and making cholesterol for cell membranes. Earlier research already showed sleep loss stresses the protein factory (Naidoo 2005) and that sleep supports building big molecules (Mackiewicz 2007). Our data suggests two hours isn't enough for either.",
+    sci: "Persistent set = ER proteostasis/UPR (consistent with Naidoo et al. 2005) and cholesterol biosynthesis (consistent with sleep-supported macromolecule biosynthesis, Mackiewicz et al. 2007). Larger effects persist more (RQ2), compatible with slower-resolving processes.",
+  },
+  {
+    tag: "Some of it may be stress, not sleep",
+    plain: "Keeping a mouse awake is stressful in itself. Stress-hormone genes like Fkbp5 stay up, so part of the 'still disrupted' group may be the stress of the experiment, not missing sleep. The original authors flag this too.",
+    sci: "Glucocorticoid-responsive genes (Fkbp5, Tsc22d3) and 'response to steroid hormone' enrichment suggest part of the persistent signature is procedure-induced stress (non-sleep-specific), as Popescu et al. propose.",
+  },
+  {
+    tag: "Sleep isn't just 'undo'",
+    plain: "685 genes only change during catch-up sleep, mostly ones that build the cell's power plants. Sleep seems to actively restore, not just stop the damage.",
+    sci: "685 recovery-specific genes, enriched for mitochondrial translation: RS has its own transcriptional programme beyond reversing SD effects.",
+  },
+];
+
+function Interpretation() {
+  return (
+    <article id="interpretation" className="grid scroll-mt-20 gap-8 rounded-2xl border border-line p-6 md:p-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-14">
+      <div className="flex flex-col gap-3">
+        <p className="font-mono text-sm text-accent"><Say plain="So what does it mean?" sci="Interpretation" /></p>
+        <h3 className="font-display text-3xl leading-tight text-ink md:text-4xl">
+          <Say plain={<>A nap clears the alarms. <i>Repair takes longer.</i></>} sci={<>Fast activity genes reset; slow biosynthetic and proteostatic programmes lag.</>} />
+        </h3>
+        <p className="text-sm leading-relaxed text-ink-3">
+          <Say
+            plain="These are interpretations that fit the data and earlier studies, not proof of cause."
+            sci="Interpretations are consistent with, not demonstrated by, transcript-level data; protein and functional assays would be needed."
+          />
+        </p>
+      </div>
+      <ol className="grid gap-6 sm:grid-cols-2">
+        {READINGS.map((r, i) => (
+          <li key={r.tag} className="flex flex-col gap-2">
+            <p className="flex items-baseline gap-2 text-ink">
+              <span className="font-mono text-xs text-ink-3">{String(i + 1).padStart(2, "0")}</span>
+              <span className="font-medium">{r.tag}</span>
+            </p>
+            <p className="text-sm leading-relaxed text-ink-2"><Say plain={r.plain} sci={r.sci} /></p>
+          </li>
+        ))}
+      </ol>
+    </article>
   );
 }

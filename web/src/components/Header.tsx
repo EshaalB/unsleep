@@ -3,10 +3,10 @@
 import { useStore } from "@/lib/store";
 
 const NAV = [
-  ["#question", "Question"],
-  ["#method", "Method"],
-  ["#fates", "Results"],
-  ["#explorer", "Explorer"],
+  ["#question", "Background"],
+  ["#method", "Methods"],
+  ["#findings", "Analysis"],
+  ["#explorer", "Visuals"],
   ["#limits", "Limits"],
 ] as const;
 

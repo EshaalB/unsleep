@@ -54,6 +54,14 @@ export interface Summary {
   enrichment: Record<string, { n: number; terms: Term[] }>;
   shards: number;
   findings: Findings;
+  provenance: {
+    date: string;
+    python: string;
+    packages: Record<string, string>;
+    inputs: Record<string, string>;
+    gprofiler: string;
+    parameters: Record<string, string | number>;
+  };
 }
 
 type Pct = Partial<Record<"rescued" | "unclear" | "persistent" | "overshoot", number>>;

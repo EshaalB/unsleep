@@ -2,6 +2,14 @@
 
 **What does a lost night of sleep do to the brain, and does catch-up sleep undo it?**
 
+## Background
+
+Sleep and wake switch on very different sets of brain genes (Cirelli et al. 2004). Sleep loss is known to:
+- induce the unfolded protein response, a stress reaction of the cell's protein-folding system (Naidoo et al. 2005)
+- raise *Homer1a*, the best-known molecular marker of sleep need (Maret et al. 2007)
+
+A 2024 bulk + single-nucleus atlas found that sleep loss mainly affects excitatory neurons and broadly represses transcription (Ford et al. 2024). Only in 2025 did a study add **recovery sleep** to the design: most changes normalize within 2 h, but cholesterol and stress-response genes persist (Popescu et al. 2025). Those results are available only as static supplementary tables.
+
 ## Problem statement
 
 Sleep deprivation reprograms thousands of genes in the cortex, but it's still unresolved which of these changes recovery sleep reverses and which persist. The published answers exist only as supplementary tables and static figures, so nobody can look up a single gene's recovery status or test how the conclusions depend on statistical thresholds.
@@ -61,6 +69,22 @@ The pathway results reproduce the published study (Popescu et al., *Physiol Geno
 | Web | Next.js 16 (App Router, statically prerendered), React 19, TypeScript, Tailwind CSS 4, d3-scale, Canvas 2D |
 | Data contract | Static JSON: `genes.json` (≈ 0.9 MB gzipped, column-oriented) plus 64 per-gene shards loaded on demand. There is no backend. |
 
+## Reproducibility
+
+- **One entry point:** `pipeline/run_pipeline.py` downloads the raw GEO file and runs every step.
+- **Pinned environment:** exact package versions are in `pipeline/requirements.txt`.
+- **Provenance:** each run writes `pipeline/results/run_manifest.json`, which records the run date, Python and package versions, input MD5s, the g:Profiler release (e.g. `e114_eg62_p19`) and every parameter.
+- **Deterministic:** recomputing DESeq2 from scratch reproduces `classified_genes.csv` with an identical MD5.
+- **Same rules in Python and the browser:** the classification rule is implemented in both (`run_pipeline.py: classify`, `web/src/lib/classify.ts`), and their gene counts match exactly.
+
+**Expected output** to check your rerun against:
+
+| Check | Value |
+|---|---|
+| DEGs at SD5 (FDR < 0.05) | 5,110 |
+| 2 h fates: rescued / not sure / persistent / recovery-only | 1,866 / 1,018 / 2,187 / 685 |
+| Genes replicated across labs | 2,691 |
+
 ## Run it
 
 ```bash
@@ -107,8 +131,12 @@ Both use FDR < 0.05. A gene only counts as *rescued* if the recovery contrast is
 1. Popescu A, Ottaway C, Ford K, Patterson TW, Ingiosi A, Medina E, Hicks SC, Singletary K, Peixoto L. Transcriptional dynamics of sleep deprivation and subsequent recovery sleep in the male mouse cortex. *Physiol Genomics* 2025;57(7):431–445. doi:10.1152/physiolgenomics.00128.2024. GEO: GSE237419.
 2. Ford K, Zuin E, Righelli D, et al. A global transcriptional atlas of the effect of acute sleep deprivation in the mouse frontal cortex. *iScience* 2024;27(9):110752. doi:10.1016/j.isci.2024.110752. GEO: GSE211088.
 3. Jha PK, Valekunja UK, Ray S, Nollet M, Reddy AB. Single-cell transcriptomics and cell-specific proteomics reveals molecular signatures of sleep. *Commun Biol* 2022;5:846. doi:10.1038/s42003-022-03800-3.
-4. Love MI, Huber W, Anders S. Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2. *Genome Biol* 2014;15:550.
-5. Muzellec B, Teleńczuk M, Cabeli V, Andreux M. PyDESeq2: a Python package for bulk RNA-seq differential expression analysis. *Bioinformatics* 2023;39(9):btad547.
-6. Kolberg L, Raudvere U, Kuzmin I, et al. g:Profiler—interoperable web service for functional enrichment analysis and gene identifier mapping (2023 update). *Nucleic Acids Res* 2023;51(W1):W207–W212.
+4. Cirelli C, Gutierrez CM, Tononi G. Extensive and divergent effects of sleep and wakefulness on brain gene expression. *Neuron* 2004;41:35–43.
+5. Naidoo N, Giang W, Galante RJ, et al. Sleep deprivation induces the unfolded protein response in mouse cerebral cortex. *J Neurochem* 2005;92:1150–1157.
+6. Maret S, Dorsaz S, Gurcel L, et al. Homer1a is a core brain molecular correlate of sleep loss. *PNAS* 2007;104:20090–20095.
+7. Mackiewicz M, Shockley KR, Romer MA, et al. Macromolecule biosynthesis: a key function of sleep. *Physiol Genomics* 2007;31:441–457.
+8. Love MI, Huber W, Anders S. Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2. *Genome Biol* 2014;15:550.
+9. Muzellec B, Teleńczuk M, Cabeli V, Andreux M. PyDESeq2: a Python package for bulk RNA-seq differential expression analysis. *Bioinformatics* 2023;39(9):btad547.
+10. Kolberg L, Raudvere U, Kuzmin I, et al. g:Profiler—interoperable web service for functional enrichment analysis and gene identifier mapping (2023 update). *Nucleic Acids Res* 2023;51(W1):W207–W212.
 
 Built by Eshaal Rehmatullah.

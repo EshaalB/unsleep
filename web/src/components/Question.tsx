@@ -49,11 +49,70 @@ function Dots({ n, filled }: { n: number; filled: boolean }) {
   );
 }
 
+const BACKGROUND = [
+  {
+    year: "2004",
+    cite: "Cirelli, Gutierrez & Tononi · Neuron",
+    plain: "Showed that being awake and being asleep switch on very different sets of genes in the brain.",
+    sci: "Extensive and divergent effects of sleep and wakefulness on brain gene expression; established the transcriptomic approach.",
+  },
+  {
+    year: "2005",
+    cite: "Naidoo et al. · J Neurochem",
+    plain: "Found that sleep loss stresses brain cells' protein-folding factory (the ER).",
+    sci: "Sleep deprivation induces the unfolded protein response in mouse cerebral cortex.",
+  },
+  {
+    year: "2007",
+    cite: "Maret et al. · PNAS",
+    plain: "Named Homer1 as the gene that best tracks how much sleep a brain needs.",
+    sci: "Homer1a is a core brain molecular correlate of sleep loss.",
+  },
+  {
+    year: "2024",
+    cite: "Ford et al. · iScience",
+    plain: "Mapped sleep loss gene-by-gene and cell-by-cell. It mostly hits excitatory neurons and switches thousands of genes down.",
+    sci: "Bulk + snRNA-seq atlas of SD in frontal cortex; glutamatergic L4/5 neurons most affected; broadly repressive (GSE211088).",
+  },
+  {
+    year: "2025",
+    cite: "Popescu et al. · Physiol Genomics",
+    plain: "Added recovery sleep: most changes fade after 2 h, but cholesterol and stress genes don't. This is the data Unsleep re-analyses.",
+    sci: "SD + RS time course; most DEGs normalise by 2 h RS; cholesterol & stress-response DEGs persist ≥ 6 h (GSE237419).",
+  },
+];
+
+function Background() {
+  return (
+    <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+      <div className="flex flex-col gap-3">
+        <p className="font-mono text-xs text-ink-3"><Say plain="What we already know" sci="Background" /></p>
+        <p className="leading-relaxed text-ink-2">
+          <Say
+            plain="Scientists have known for twenty years that sleep loss changes brain genes. What's newer is asking whether sleep can undo it, and that answer has only been published as tables."
+            sci="Sleep-dependent transcription has been studied for two decades; the recovery question was only addressed in 2025, and only as static supplementary data."
+          />
+        </p>
+      </div>
+      <ol className="relative flex flex-col gap-5 border-l border-line pl-6">
+        {BACKGROUND.map((b) => (
+          <li key={b.cite} className="relative">
+            <span className="absolute -left-[29px] top-1.5 size-2 rounded-full bg-ink-3" aria-hidden />
+            <p className="font-mono text-xs text-ink-3">{b.year} · {b.cite}</p>
+            <p className="mt-1 text-ink-2"><Say plain={b.plain} sci={b.sci} /></p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 export function Question() {
   const { summary } = useStore();
   const n = summary?.groups;
   return (
     <div className="flex flex-col gap-14">
+      <Background />
       <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
         <div className="flex flex-col gap-4">
           <p className="font-mono text-xs text-ink-3"><Say plain="The problem" sci="Problem statement" /></p>
