@@ -69,7 +69,7 @@ export function Playground() {
       <div className="relative min-h-0 w-full max-w-6xl flex-1">
         <SkyCanvas sky={sky} target={target} stat={active ? { value: active.genes.length, label: active.name } : undefined} />
         {g !== null && (
-          <div className="absolute left-2 top-2 hidden w-56 rounded-xl sm:block border border-line bg-[color-mix(in_srgb,var(--surface)_85%,transparent)] p-3 text-xs shadow-soft backdrop-blur-sm">
+          <div className="absolute left-2 top-2 hidden w-56 rounded-xl sm:block border border-line bg-surface p-3 text-xs shadow-soft">
             <div className="flex items-baseline justify-between"><span className="text-base font-medium text-ink">{genes.symbol[g]}</span><span className="text-muted">{genes.human[g] ?? ""}</span></div>
             <div className="mt-1 flex items-center gap-1.5 text-ink"><i className="inline-block size-2 rounded-full" style={{ background: `var(--fate-${FATE_LIST[early[g]]})` }} />{FATE_INFO[FATE_LIST[early[g]]].name} after 2 h sleep</div>
             <div className="mt-1 text-muted">5 h awake: {Math.pow(2, genes.lfc.sd5[g]).toFixed(2)}× normal, FDR {fdrText(genes.nlp.sd5[g])}</div>

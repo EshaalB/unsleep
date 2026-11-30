@@ -1,7 +1,7 @@
 // The control dock at the bottom of the playground: everything that changes the sky.
 // A night timeline from 0 to 7 hours (5 awake, then 2 asleep) with a play button.
 // A sky or chart switch, and a row of gene teams to light up as constellations.
-// Every control works with the keyboard; the dock is the only glassy surface.
+// Every control works with the keyboard; the dock is solid so the moving sky never re-blurs.
 // State lives in the playground; the dock only reports what the user picks.
 "use client";
 
@@ -29,7 +29,7 @@ const seg = (on: boolean) => `press rounded-md px-3 py-1.5 text-sm transition-co
 
 export function Dock({ hours, setHours, playing, togglePlay, chart, setChart, teams, team, setTeam }: Props) {
   return (
-    <div className="flex w-full max-w-3xl flex-col gap-3 rounded-2xl border border-line bg-[color-mix(in_srgb,var(--surface)_82%,transparent)] p-4 shadow-soft backdrop-blur-md">
+    <div className="flex w-full max-w-3xl flex-col gap-3 rounded-2xl border border-line bg-surface p-4 shadow-soft">
       <div className="flex items-center gap-4">
         <button type="button" onClick={togglePlay} aria-label={playing ? "Pause" : "Play the night"}
           className="press grid size-10 shrink-0 place-items-center rounded-full bg-accent text-canvas shadow-[inset_0_1px_0_rgb(255_255_255/0.3)]">

@@ -1,6 +1,6 @@
 // "A night in the brain": a centred scrolling story told on a sky of 16,624 genes.
 // The stage stays fixed in the middle of the screen while scrolling moves through nine steps.
-// GSAP ScrollTrigger turns scroll position into the current step and how far through it you are.
+// GSAP ScrollTrigger turns scroll into a step; it only re-renders when something visible changes.
 // Scrubbing steps tie the sky to scrolling: hours awake, hours of sleep, sky into chart.
 // The rail at the bottom shows progress and jumps to any step with the same smooth scroll.
 "use client";
@@ -22,16 +22,29 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const STEP_VH = 90;
 const scrub = (l: number) => Math.min(1, Math.max(0, (l - 0.15) / 0.65));
+const SCRUB = new Set(["awake", "sleep", "chart"]);
 
 export function Story() {
   const { genes, summary, early } = useStore();
   const section = useRef<HTMLElement>(null);
-  const [progress, setProgress] = useState(0);
+  const [place, setPlace] = useState({ index: 0, s: 0 });
+  const last = useRef(place);
   const [team, setTeam] = useState("repair");
   const sky = useMemo(() => (genes ? prepareSky(genes) : null), [genes]);
 
   useGSAP(() => {
-    ScrollTrigger.create({ trigger: section.current, start: "top top", end: "bottom bottom", onUpdate: (st) => setProgress(st.progress) });
+    ScrollTrigger.create({
+      trigger: section.current, start: "top top", end: "bottom bottom",
+      onUpdate: (st) => {
+        const p = Math.min(STEPS.length - 0.001, st.progress * STEPS.length);
+        const index = Math.floor(p);
+        const sv = SCRUB.has(STEPS[index].id) ? scrub(p - index) : 0;
+        if (index !== last.current.index || Math.abs(sv - last.current.s) > 0.003 || (sv !== last.current.s && (sv === 0 || sv === 1))) {
+          last.current = { index, s: sv };
+          setPlace(last.current);
+        }
+      },
+    });
   }, { scope: section });
 
   const arc = genes?.bySymbol.get("ARC") ?? null;
@@ -43,10 +56,8 @@ export function Story() {
   }, [active, genes]);
   const lines = useMemo(() => (sky ? constellation(sky, teamSet) : []), [sky, teamSet]);
 
-  const pos = Math.min(STEPS.length - 0.001, progress * STEPS.length);
-  const index = Math.floor(pos);
+  const { index, s } = place;
   const step = STEPS[index];
-  const s = scrub(pos - index);
 
   const view = useMemo(() => {
     const base: SkyState = { t: 1, chart: 0, focus: null, lines: [], selected: null };
@@ -83,7 +94,7 @@ export function Story() {
         <StepPanel step={step} s={s} n={n} teams={summary.teams ?? []} team={team} setTeam={setTeam} />
         <nav aria-label="Story steps" className="grid w-full max-w-md grid-cols-9 gap-1">
           {STEPS.map((st, i) => (
-            <button key={st.id} type="button" onClick={() => jump(i)} aria-label={st.title} aria-current={i === index ? "step" : undefined} className="group py-2">
+            <button key={st.id} type="button" onClick={() => jump(i)} aria-label={st.title} aria-current={i === index ? "step" : undefined} className="group py-4">
               <span className={`block h-0.5 rounded-full transition-colors ${i === index ? "bg-accent" : i < index ? "bg-support" : "bg-line-strong group-hover:bg-support"}`} />
             </button>
           ))}

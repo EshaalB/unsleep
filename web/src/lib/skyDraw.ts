@@ -8,15 +8,8 @@ import type { GeneData } from "./data";
 import type { Palette } from "./palette";
 
 export interface Sky {
-  idx: Int32Array;
-  bx: Float32Array;
-  by: Float32Array;
-  r: Float32Array;
-  glow: Float32Array;
-  l: Float32Array[];
-  n: Float32Array[];
-  gone: Uint8Array;
-  yMax: number;
+  idx: Int32Array; bx: Float32Array; by: Float32Array; r: Float32Array; glow: Float32Array;
+  l: Float32Array[]; n: Float32Array[]; gone: Uint8Array; yMax: number;
 }
 
 export interface SkyState {
@@ -79,10 +72,13 @@ export function drawSky(ctx: CanvasRenderingContext2D, W: number, H: number, sky
   const k = s.chart;
   const lift = Math.min(H, W) * 0.07;
   const shrink = W < 520 ? 0.65 : 1;
+  const x0 = m.l, xs = (W - m.r - m.l) / 5.2, yb = H - m.b, ys = H - m.b - m.t;
   const pos = (j: number): [number, number] => {
-    const l = at(sky.l, j, s.t), nl = at(sky.n, j, s.t);
-    const sx = sky.bx[j] * W, sy = sky.by[j] * H - Math.max(-3, Math.min(3, l)) * lift;
-    return [sx + (cx(l) - sx) * k, sy + (cy(nl) - sy) * k];
+    const l = at(sky.l, j, s.t), sx = sky.bx[j] * W, sy = sky.by[j] * H - Math.max(-3, Math.min(3, l)) * lift;
+    if (k === 0) return [sx, sy];
+    const nl = Math.min(at(sky.n, j, s.t), sky.yMax);
+    const chx = x0 + (Math.max(-2.6, Math.min(2.6, l)) + 2.6) * xs, chy = yb - Math.sqrt(Math.max(0, nl) / sky.yMax) * ys;
+    return [sx + (chx - sx) * k, sy + (chy - sy) * k];
   };
   if (k > 0) {
     ctx.globalAlpha = k;
@@ -103,22 +99,32 @@ export function drawSky(ctx: CanvasRenderingContext2D, W: number, H: number, sky
     ctx.fillText("more certain  (−log10 FDR)", 0, 0); ctx.restore();
     ctx.textAlign = "right"; ctx.fillText("below this line could be chance", W - m.r, cy(cut) + 18);
   }
-  const dim = [new Path2D(), new Path2D(), new Path2D()], lit = new Path2D(), hot = new Path2D();
-  const focused: [number, number][] = [];
+  const lit = new Path2D(), hot = new Path2D();
+  const dim = s.focus ? 0.35 : 1;
+  const tiers = [0.22, 0.45, 0.85];
+  ctx.fillStyle = p.muted;
+  for (let tier = 0; tier < 3; tier++) {
+    ctx.globalAlpha = tiers[tier] * dim;
+    for (let j = 0; j < sky.idx.length; j++) {
+      if (s.t > 1 && sky.gone[j]) continue;
+      const g = sky.glow[j], tj = g < 0.2 ? 0 : g < 0.6 ? 1 : 2;
+      if (tj !== tier || s.focus?.has(sky.idx[j]) || at(sky.n, j, s.t) > cut) continue;
+      const [x, y] = pos(j);
+      const d = sky.r[j] * shrink * (1 + k * 0.3) * 1.7;
+      ctx.fillRect(x - d / 2, y - d / 2, d, d);
+    }
+  }
   for (let j = 0; j < sky.idx.length; j++) {
     if (s.t > 1 && sky.gone[j]) continue;
-    const [x, y] = pos(j);
     const focusMe = s.focus?.has(sky.idx[j]) ?? false;
+    if (!focusMe && at(sky.n, j, s.t) <= cut) continue;
+    const [x, y] = pos(j);
     const r = focusMe ? 2.6 : sky.r[j] * shrink * (1 + k * 0.3);
-    const target = focusMe ? hot : at(sky.n, j, s.t) > cut ? lit : dim[sky.glow[j] < 0.2 ? 0 : sky.glow[j] < 0.6 ? 1 : 2];
+    const target = focusMe ? hot : lit;
     target.moveTo(x + r, y);
     target.arc(x, y, r, 0, Math.PI * 2);
-    if (target === hot) focused.push([x, y]);
   }
-  const quiet = s.focus ? 0.35 : 1;
-  ctx.fillStyle = p.muted;
-  [0.22, 0.45, 0.85].forEach((a, i) => { ctx.globalAlpha = a * quiet; ctx.fill(dim[i]); });
-  ctx.globalAlpha = 0.9 * quiet; ctx.fillStyle = p.accent; ctx.fill(lit);
+  ctx.globalAlpha = 0.9 * dim; ctx.fillStyle = p.accent; ctx.fill(lit);
   if (s.lines.length && k < 0.95) {
     const byGene = new Map<number, [number, number]>();
     for (let j = 0; j < sky.idx.length; j++) if (s.focus?.has(sky.idx[j])) byGene.set(sky.idx[j], pos(j));
