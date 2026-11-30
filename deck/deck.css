@@ -130,3 +130,5 @@ code { font-family: ui-monospace, Consolas, monospace; color: var(--support); }
 .editing .slide :is(h1, h2, p, li, td, th, figcaption, .node, .flow div):hover { outline: 2px dashed var(--line); outline-offset: 4px; }
 .editing .slide img { cursor: copy; }
 .editing .notes-panel { border-top-color: var(--accent); }
+.take { font-size: 48px; line-height: 1.3; color: var(--ink); max-width: 1600px; }
+.take::before { content: ""; display: block; width: 96px; height: 6px; margin-bottom: 16px; border-radius: 3px; background: var(--accent); }
