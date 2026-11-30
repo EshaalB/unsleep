@@ -28,7 +28,7 @@ export function PaperCheck() {
       {ROWS.map((r) => {
         const terms = summary.enrichment[r.key]?.terms.slice(0, 4) ?? [];
         return (
-          <div key={r.key} className="grid gap-x-6 gap-y-2 border-t border-line py-4 md:grid-cols-[1fr_1fr_120px]">
+          <div key={r.key} className="grid gap-x-6 gap-y-2 py-3 md:grid-cols-[1fr_1fr_120px]">
             <div className="flex flex-col gap-2">
               <span className="flex items-center gap-2 text-xs text-muted">
                 <span className="size-2 rounded-full" style={{ background: `var(--fate-${r.fate})` }} />{FATE_INFO[r.fate].name}

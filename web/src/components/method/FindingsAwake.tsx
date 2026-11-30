@@ -41,9 +41,9 @@ export function FindingsAwake() {
       <div className="flex flex-col gap-5">
         <p className="text-base text-ink">A second, independent lab sees the same genes move</p>
         <div className="grid grid-cols-3 gap-4">
-          <Figure value={num(f.replication.n)} label="genes changed in both labs" />
-          <Figure value={`${f.replication.sameDirection}%`} label="of them moved the same way" />
-          <Figure value={`${f.replication.odds}×`} label="more overlap than chance" />
+          <Figure value={num(f.replication.n)} label="genes changed the same way in both labs" />
+          <Figure value={`${f.replication.sameDirection}%`} label="of genes changed in both agree in direction" />
+          <Figure value={String(f.replication.odds)} label="odds ratio for the overlap" />
         </div>
         <Reveal>
           Genes significant at 5 h (lab A) and at 6 h (lab B) with the same sign: {num(f.replication.n)} of {num(f.replication.of)}. Fisher&apos;s exact test on the overlap: odds ratio {f.replication.odds}, p = {pText(f.replication.p)}

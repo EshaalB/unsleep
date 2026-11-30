@@ -57,7 +57,7 @@ export function GeneSearch({ compact = false }: { compact?: boolean }) {
             else if (e.key === "Enter" && results[active] !== undefined) choose(results[active]);
             else if (e.key === "Escape") setOpen(false);
           }}
-          className="h-10 w-full rounded-lg border border-line-strong bg-surface pl-9 pr-3 text-sm text-ink outline-none transition-colors placeholder:text-faint focus:border-support" />
+          className="h-10 w-full rounded-lg border border-line-strong bg-surface pl-9 pr-3 text-sm text-ink outline-none transition-colors placeholder:text-faint focus:border-ink" />
       </div>
       {open && results.length > 0 && genes && (
         <ul id={id} role="listbox" className="absolute inset-x-0 top-11 z-20 flex flex-col gap-0.5 rounded-lg border border-line-strong bg-raised p-1 shadow-soft">
@@ -65,19 +65,19 @@ export function GeneSearch({ compact = false }: { compact?: boolean }) {
             <li key={i} role="option" aria-selected={k === active} onMouseDown={(e) => { e.preventDefault(); choose(i); }} onMouseEnter={() => setActive(k)}
               className={`flex h-8 cursor-pointer items-center justify-between gap-4 rounded-md px-2 text-sm ${k === active ? "bg-surface text-ink" : "text-muted"}`}>
               <span>{genes.symbol[i]}</span>
-              {genes.human[i] && <span className="font-mono text-xs text-faint">{genes.human[i]}</span>}
+              {genes.human[i] && <span className="text-xs text-faint">human {genes.human[i]}</span>}
             </li>
           ))}
         </ul>
       )}
       {empty && <p className="absolute top-12 text-sm text-muted">No gene matches “{q.trim()}”</p>}
-      <div className={`mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs ${compact ? "" : "justify-center"}`}>
-        <span className="text-faint">Try</span>
+      <div className={`mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs ${compact ? "" : "justify-center"}`}>
+        <span className="mr-1 font-semibold text-ink">Try:</span>
         {EXAMPLES.map((g) => {
           const i = genes?.bySymbol.get(g.toUpperCase());
           return (
             <button key={g} type="button" disabled={i === undefined} onClick={() => i !== undefined && choose(i)}
-              className={`font-mono transition-colors ${i === selected ? "text-accent" : "text-muted hover:text-ink"}`}>
+              className={`rounded-md border px-2 py-1 transition-colors ${i === selected ? "border-band bg-band text-on-band" : "border-line-strong bg-surface text-ink hover:bg-raised"}`}>
               {g}
             </button>
           );

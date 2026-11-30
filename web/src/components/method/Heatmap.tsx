@@ -1,5 +1,5 @@
 // Heatmap of the 40 strongest genes in one fate, grouped by how they behave over the night.
-// Each row is a gene, each column a moment; coral is turned up, blue is turned down.
+// Each row is a gene, each column a moment; orange is turned up, teal is turned down.
 // The tree on the left comes from average-linkage clustering of the rows.
 // Columns are within-lab comparisons, so no raw values are compared across labs.
 // Clicking a row selects that gene across the site.

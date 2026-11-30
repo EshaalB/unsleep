@@ -1,57 +1,63 @@
-/* Colour tokens for the night and day themes.
-   Surfaces are near-neutral graphite with a faint ink tint, so the data carries the colour.
-   Coral marks what sleep loss changed; cornflower marks what sleep put back.
-   Three text roles: ink for primary, muted for secondary, faint for meta and axes.
-   Depth comes from surface steps and hairlines; shadows stay small and neutral. */
+/* Colour tokens for the day (default) and night themes.
+   Near-black with a faint navy cast, cool greys, and one colour from the original scheme: coral.
+   Coral marks what sleep loss changed; dark grey marks what sleep put back.
+   The band colour is the near-black used for primary buttons and the active toggle.
+   Depth comes from hairline borders on white cards; shadows stay small and neutral. */
 :root,
-:root[data-theme="night"] {
-  --canvas: #0d0f14;
-  --surface: #14171e;
-  --raised: #1d212a;
-  --support: #8ea4ff;
-  --line: rgb(236 238 243 / 0.08);
-  --line-strong: rgb(236 238 243 / 0.16);
-  --accent: #ef7b6c;
-  --accent-deep: #e0614f;
-  --ink: #eceef3;
-  --muted: #a1a7b4;
-  --faint: #6c7280;
-  --fate-rescued: #8ea4ff;
+:root[data-theme="day"] {
+  --canvas: #f5f6f8;
+  --surface: #ffffff;
+  --raised: #eff1f5;
+  --band: #0b1120;
+  --on-band: #ffffff;
+  --on-band-muted: #9aa3b5;
+  --support: #343c4f;
+  --line: rgb(11 17 32 / 0.1);
+  --line-strong: rgb(11 17 32 / 0.22);
+  --accent: #d9503c;
+  --accent-deep: #b8402f;
+  --ink: #0b1120;
+  --muted: #4a5266;
+  --faint: #868da0;
+  --fate-rescued: #343c4f;
   --fate-persistent: #ef7b6c;
-  --fate-recovery: #5eead4;
-  --fate-unclear: #b0837c;
-  --fate-overshoot: #eceef3;
-  --fate-unaffected: #2a2f3a;
-  --fate-na: #1d212a;
+  --fate-recovery: #9aa3b5;
+  --fate-unclear: #f6c3ba;
+  --fate-overshoot: #0b1120;
+  --fate-unaffected: #e2e5ec;
+  --fate-na: #f1f3f6;
   --up: #ef7b6c;
-  --down: #8ea4ff;
-  --cell: #1d212a;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25);
-  color-scheme: dark;
+  --down: #343c4f;
+  --cell: #eef0f4;
+  --shadow: 0 1px 2px rgb(11 17 32 / 0.05), 0 4px 12px rgb(11 17 32 / 0.06);
+  color-scheme: light;
 }
 
-:root[data-theme="day"] {
-  --canvas: #f5f5f3;
-  --surface: #ffffff;
-  --raised: #ecedf0;
-  --support: #4f6bd8;
-  --line: rgb(22 24 29 / 0.08);
-  --line-strong: rgb(22 24 29 / 0.16);
-  --accent: #bb3f2e;
-  --accent-deep: #9f3324;
-  --ink: #16181d;
-  --muted: #555b67;
-  --faint: #868c98;
-  --fate-rescued: #4f6bd8;
-  --fate-persistent: #bb3f2e;
-  --fate-recovery: #0d9488;
-  --fate-unclear: #c99289;
-  --fate-overshoot: #16181d;
-  --fate-unaffected: #d9dbe0;
-  --fate-na: #ecedf0;
-  --up: #bb3f2e;
-  --down: #4f6bd8;
-  --cell: #ecedf0;
-  --shadow: 0 1px 2px rgb(22 24 29 / 0.06), 0 8px 24px rgb(22 24 29 / 0.06);
-  color-scheme: light;
+:root[data-theme="night"] {
+  --canvas: #070b16;
+  --surface: #0d1322;
+  --raised: #151c2e;
+  --band: #eef0f5;
+  --on-band: #0b1120;
+  --on-band-muted: #4a5266;
+  --support: #cfd4df;
+  --line: rgb(238 240 245 / 0.1);
+  --line-strong: rgb(238 240 245 / 0.22);
+  --accent: #ef7b6c;
+  --accent-deep: #e0614f;
+  --ink: #eef0f5;
+  --muted: #9aa3b5;
+  --faint: #6b7387;
+  --fate-rescued: #cfd4df;
+  --fate-persistent: #ef7b6c;
+  --fate-recovery: #6b7387;
+  --fate-unclear: #8a5a52;
+  --fate-overshoot: #eef0f5;
+  --fate-unaffected: #1c2436;
+  --fate-na: #151c2e;
+  --up: #ef7b6c;
+  --down: #cfd4df;
+  --cell: #151c2e;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 12px rgb(0 0 0 / 0.25);
+  color-scheme: dark;
 }

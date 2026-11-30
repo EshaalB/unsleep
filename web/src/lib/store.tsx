@@ -34,7 +34,7 @@ const subscribeTheme = (cb: () => void) => {
   window.addEventListener(THEME_EVENT, cb);
   return () => window.removeEventListener(THEME_EVENT, cb);
 };
-const readTheme = (): Theme => (document.documentElement.dataset.theme === "day" ? "day" : "night");
+const readTheme = (): Theme => (document.documentElement.dataset.theme === "night" ? "night" : "day");
 
 export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [genes, setGenes] = useState<GeneData | null>(null);
@@ -44,7 +44,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [thresholds, setThresholds] = useState<Thresholds>(DEFAULT_THRESHOLDS);
   const [selected, setSelected] = useState<number | null>(null);
   const [paletteVersion, setPaletteVersion] = useState(0);
-  const theme = useSyncExternalStore(subscribeTheme, readTheme, () => "night" as Theme);
+  const theme = useSyncExternalStore(subscribeTheme, readTheme, () => "day" as Theme);
 
   useEffect(() => {
     Promise.all([loadData(), document.fonts.ready])
@@ -62,7 +62,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     root.classList.add("theming");
     root.dataset.theme = t;
     try {
-      localStorage.setItem("unsleep-theme", t);
+      localStorage.setItem("unsleep-theme-v2", t);
     } catch {}
     window.dispatchEvent(new Event(THEME_EVENT));
     requestAnimationFrame(() => {

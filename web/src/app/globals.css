@@ -1,12 +1,13 @@
 /* Base styles for the whole site, built on the tokens in tokens.css.
    Maps tokens to Tailwind names and sets six type sizes and two weights.
-   General Sans for all text; JetBrains Mono (font-display) for figures, axes and meta.
+   General Sans for all text and figures, with tabular numbers so columns line up.
    Shared pieces: the baseline hairline, press feedback, the reveal panel and sliders.
    Motion is short and eased, and switched off for reduced motion or theme changes. */
 @import "tailwindcss";
 
 @import "./tokens.css";
 @import "./motion.css";
+@import "./controls.css";
 
 @theme inline {
   --color-canvas: var(--canvas);
@@ -19,14 +20,17 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-faint: var(--faint);
+  --color-band: var(--band);
+  --color-on-band: var(--on-band);
+  --color-on-band-muted: var(--on-band-muted);
   --color-rescued: var(--fate-rescued);
   --color-persistent: var(--fate-persistent);
   --color-recovery: var(--fate-recovery);
   --color-unclear: var(--fate-unclear);
   --color-unaffected: var(--fate-unaffected);
   --font-sans: var(--font-general), system-ui, sans-serif;
-  --font-display: var(--font-jb), ui-monospace, monospace;
-  --font-mono: var(--font-jb), ui-monospace, monospace;
+  --font-display: var(--font-general), system-ui, sans-serif;
+  --font-mono: var(--font-general), system-ui, sans-serif;
   --text-xs: 12px;
   --text-sm: 14px;
   --text-base: 16px;
@@ -49,8 +53,8 @@ body {
 }
 
 h1, h2, h3 {
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -104,4 +108,13 @@ input[type="range"].range::-moz-range-thumb {
   border: 0;
   border-radius: 999px;
   background: var(--accent);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

@@ -20,7 +20,7 @@ export function Steps() {
   return (
     <ol className="flex flex-col">
       {STEPS.map((s) => (
-        <li key={s.t} className="grid gap-x-8 gap-y-2 border-t border-line py-5 md:grid-cols-[160px_1fr]">
+        <li key={s.t} className="grid gap-x-8 gap-y-2 py-4 md:grid-cols-[160px_1fr]">
           <h3 className="text-lg text-ink">{s.t}</h3>
           <div className="flex flex-col gap-2">
             <p className="text-base text-ink">{s.plain}</p>

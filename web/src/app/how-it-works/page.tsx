@@ -1,7 +1,7 @@
 // How it works: the experiment, the method, the findings and how to check them.
 // Written for anyone first, with the exact statistics one click away in each block.
 // A contents list on wide screens jumps to each block.
-// Blocks are separated by the baseline line instead of boxes.
+// Each block is a white card; the contents list scrolls smoothly and marks the block in view.
 // Uses the same data download as the home page through the shared store.
 import type { Metadata } from "next";
 import { Comparisons } from "@/components/method/Comparisons";
@@ -18,6 +18,7 @@ import { ThresholdLab } from "@/components/method/ThresholdLab";
 import { Footer } from "@/components/ui/Footer";
 import { Ready } from "@/components/ui/Ready";
 import { Section } from "@/components/ui/Section";
+import { Toc } from "@/components/ui/Toc";
 import { TopBar } from "@/components/ui/TopBar";
 
 export const metadata: Metadata = { title: "How it works – Unsleep" };
@@ -42,17 +43,11 @@ export default function HowItWorks() {
     <>
       <TopBar />
       <Ready>
-        <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 pt-12 md:px-8 lg:grid-cols-[180px_1fr]">
-          <nav aria-label="On this page" className="hidden lg:block">
-            <ul className="sticky top-24 flex flex-col gap-2 text-sm">
-              {BLOCKS.map((b) => (
-                <li key={b.id}><a href={`#${b.id}`} className="text-muted transition-colors hover:text-ink">{b.title}</a></li>
-              ))}
-            </ul>
-          </nav>
-          <main className="flex min-w-0 flex-col gap-16">
+        <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 pt-12 md:px-8 lg:grid-cols-[220px_1fr]">
+          <Toc items={BLOCKS.map((b) => ({ id: b.id, title: b.title }))} />
+          <main className="flex min-w-0 flex-col gap-6">
             <div>
-              <h1 className="text-2xl leading-tight text-ink">How it works</h1>
+              <h1 className="text-[36px] font-semibold leading-tight text-ink">How it works</h1>
               <p className="mt-3 max-w-2xl text-base text-muted">From 42 brain samples to a sorted list of 16,624 genes, and how to check every step</p>
             </div>
             {BLOCKS.map((b) => (

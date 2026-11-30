@@ -1,6 +1,6 @@
 // Reads the colour and font tokens from CSS so canvas drawings match the page.
 // Canvas cannot use CSS variables directly, so each draw call asks for a palette.
-// Provides a diverging colour for fold changes: blue for down, coral for up.
+// Provides a diverging colour for fold changes: teal for down, orange for up.
 // Sizes a canvas for sharp lines on high-density screens.
 // Used by the night chart, the explorer chart and the heatmap.
 import { FATE_LIST, type Fate } from "./classify";
@@ -38,7 +38,7 @@ export function readPalette(): Palette {
     fate,
     fateByCode: FATE_LIST.map((f) => fate[f]),
     sans: v("--font-general") || "sans-serif",
-    mono: v("--font-jb") || "monospace",
+    mono: v("--font-general") || "sans-serif",
   };
 }
 

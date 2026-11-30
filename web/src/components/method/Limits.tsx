@@ -25,7 +25,7 @@ const REFS = [
 export function Limits() {
   return (
     <ul className="flex flex-col">
-      {LIMITS.map((l) => <li key={l} className="border-t border-line py-3 text-base text-ink">{l}</li>)}
+      {LIMITS.map((l) => <li key={l} className="py-1.5 text-base text-ink">{l}</li>)}
     </ul>
   );
 }
@@ -34,7 +34,7 @@ export function References() {
   return (
     <ol className="flex flex-col">
       {REFS.map((r) => (
-        <li key={r.what} className="grid gap-x-8 gap-y-1 border-t border-line py-3 text-sm md:grid-cols-[1fr_220px]">
+        <li key={r.what} className="grid gap-x-8 gap-y-1 py-2 text-sm md:grid-cols-[1fr_220px]">
           <span className="text-ink">{r.who}. {r.what}. <i className="text-muted">{r.where}</i></span>
           <span className="text-muted">{r.note}</span>
         </li>

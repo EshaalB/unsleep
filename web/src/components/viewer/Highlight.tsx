@@ -11,18 +11,18 @@ import type { Team } from "@/lib/data";
 export type Pick = { kind: "fate"; id: Fate } | { kind: "team"; id: string } | null;
 
 const SPLIT: Fate[] = ["rescued", "unclear", "persistent", "overshoot"];
-const SHORT: Record<string, string> = { repair: "ER protein folding", stress: "Steroid hormone response", cholesterol: "Cholesterol synthesis", packing: "Chromatin remodeling", power: "Mitochondrial translation" };
+const SHORT: Record<string, string> = { repair: "ER protein folding", stress: "Steroid response", cholesterol: "Cholesterol synthesis", packing: "Chromatin remodeling", power: "Mitochondrial translation" };
 const num = (n: number) => n.toLocaleString("en-US");
 
 function Row({ on, onClick, color, name, value, meta }: { on: boolean; onClick: () => void; color: string; name: string; value: string; meta: string }) {
   return (
     <li>
       <button type="button" aria-pressed={on} onClick={onClick}
-        className={`flex h-9 w-full items-center gap-2.5 rounded-md px-2 text-left text-sm transition-colors ${on ? "bg-raised text-ink" : "text-muted hover:bg-raised/60 hover:text-ink"}`}>
+        className={`flex h-9 w-full items-center gap-2.5 rounded-lg border px-2 text-left text-sm transition-colors ${on ? "border-line-strong bg-raised text-ink" : "border-transparent text-muted hover:bg-raised hover:text-ink"}`}>
         <span className="size-2 shrink-0 rounded-full" style={{ background: color }} />
         <span className="min-w-0 flex-1 truncate">{name}</span>
-        <span className="font-mono text-xs text-ink">{value}</span>
-        <span className="w-12 text-right font-mono text-xs text-faint">{meta}</span>
+        <span className="text-xs font-medium text-ink">{value}</span>
+        <span className="w-12 text-right text-xs text-faint">{meta}</span>
       </button>
     </li>
   );
@@ -36,9 +36,9 @@ export function Highlight({ fates, teams, pick, setPick }: Props) {
   const toggle = (p: NonNullable<Pick>) => setPick(pick?.kind === p.kind && pick.id === p.id ? null : p);
 
   return (
-    <div className="flex flex-col gap-6 rounded-2xl border border-line bg-surface p-4">
+    <div className="flex flex-col gap-6 rounded-2xl border border-line bg-surface p-5">
       <div>
-        <h2 className="text-sm text-ink">After 2 h of recovery sleep</h2>
+        <h2 className="text-base font-semibold text-ink">After 2 h of recovery sleep</h2>
         <p className="mt-1 text-xs text-muted">{num(total)} genes changed by 5 h awake, prefrontal cortex</p>
         <div className="mt-3 flex h-2 gap-0.5 overflow-hidden rounded-full" aria-hidden>
           {SPLIT.map((f) => <span key={f} style={{ flex: fates[f], background: `var(--fate-${f})` }} />)}
@@ -53,7 +53,7 @@ export function Highlight({ fates, teams, pick, setPick }: Props) {
         </ul>
       </div>
       <div>
-        <h2 className="text-sm text-ink">Enriched pathways</h2>
+        <h2 className="text-base font-semibold text-ink">Enriched pathways</h2>
         <p className="mt-1 text-xs text-muted">Top g:Profiler term per group</p>
         <ul className="mt-3 flex flex-col gap-0.5">
           {teams.map((t) => (

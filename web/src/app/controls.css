@@ -1,0 +1,54 @@
+/* The paired toggle used for the Field / Volcano plot switch, after the reference design.
+   The two halves meet on one slanted edge: the left button's right side, the right button's left side.
+   The chosen half is filled near-black; the other is outlined, with a thin slanted line drawn on its cut edge.
+   Clip-path cuts the slant, so no extra markup is needed inside the buttons.
+   Only colour changes on hover and selection; nothing moves. */
+.pair {
+  display: inline-flex;
+  gap: 6px;
+}
+.pair > button {
+  position: relative;
+  height: 36px;
+  padding: 0 20px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 150ms, color 150ms;
+}
+.pair > button:first-child {
+  padding-right: 28px;
+  border-radius: 8px 0 0 8px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+.pair > button:last-child {
+  padding-left: 28px;
+  border-radius: 0 8px 8px 0;
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%);
+}
+.pair > button[aria-checked="true"] {
+  background: var(--band);
+  color: var(--on-band);
+}
+.pair > button[aria-checked="false"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.pair > button[aria-checked="false"]:hover {
+  background: var(--raised);
+}
+.pair > button[aria-checked="false"]::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  width: 2px;
+  height: 38px;
+  background: var(--line-strong);
+  transform: rotate(15.5deg);
+}
+.pair > button:first-child[aria-checked="false"]::after {
+  right: 4px;
+}
+.pair > button:last-child[aria-checked="false"]::after {
+  left: 4px;
+}

@@ -44,7 +44,7 @@ export function FindingsMeaning() {
         <p className="mb-4 text-sm text-muted">What it suggests, read alongside earlier studies. These fit the data but do not prove cause</p>
         <dl className="grid gap-x-10 md:grid-cols-2">
           {READINGS.map((r) => (
-            <div key={r.t} className="border-t border-line py-4">
+            <div key={r.t} className="py-3">
               <dt className="text-base font-medium text-ink">{r.t}</dt>
               <dd className="mt-1 text-sm leading-relaxed text-muted">{r.d}</dd>
             </div>

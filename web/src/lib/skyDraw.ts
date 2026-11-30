@@ -1,5 +1,5 @@
 // Draws every gene as a star in a night sky, and can reshape the sky into the real volcano chart.
-// A star's height comes from its measured fold change; it glows coral while that change is reliable.
+// A star's height comes from its measured fold change; it turns orange while that change is reliable.
 // t runs 0 (rest) to 1 (5 h awake) to 2 (2 h of recovery sleep); values between are drawn smoothly.
 // chart runs 0 (sky) to 1 (volcano plot, with axes) so the metaphor can be revealed as data.
 // A focus set brightens one group of stars and dims the rest; lines join a constellation.
@@ -126,7 +126,7 @@ export function drawSky(ctx: CanvasRenderingContext2D, W: number, H: number, sky
     target.moveTo(x + r, y);
     target.arc(x, y, r, 0, Math.PI * 2);
   }
-  ctx.globalAlpha = 0.9 * dim; ctx.fillStyle = p.accent; ctx.fill(lit);
+  ctx.globalAlpha = 0.9 * dim; ctx.fillStyle = p.up; ctx.fill(lit);
   if (s.lines.length && k < 0.95) {
     const byGene = new Map<number, [number, number]>();
     for (let j = 0; j < sky.idx.length; j++) if (s.focus?.has(sky.idx[j])) byGene.set(sky.idx[j], pos(j));
