@@ -1,17 +1,16 @@
 // Search box for any of the 16,624 genes, by mouse or human gene name.
-// Matches symbols that start with the query first, then ones that contain it; results animate in.
+// Matches symbols that start with the query first, then ones that contain it.
 // Arrow keys move through suggestions, Enter picks one and Escape closes the list.
-// A short row of example genes gives people a place to start.
-// Picking a gene selects it everywhere: the card, the mice and the night chart.
+// A short row of example genes gives people a place to start; compact mode tucks it under the box.
+// Picking a gene selects it everywhere: the field, the card and the gene record.
 "use client";
 
 import { useId, useMemo, useState } from "react";
 import { useStore } from "@/lib/store";
-import { AnimatedList } from "../rb/AnimatedList";
 
 const EXAMPLES = ["Homer1", "Arc", "Fkbp5", "Cirbp", "Bdnf"];
 
-export function GeneSearch() {
+export function GeneSearch({ compact = false }: { compact?: boolean }) {
   const { genes, select, selected } = useStore();
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
@@ -41,34 +40,44 @@ export function GeneSearch() {
   const empty = open && q.trim() && results.length === 0;
 
   return (
-    <div className="relative w-full max-w-md text-left">
+    <div className={`relative w-full text-left ${compact ? "" : "max-w-md"}`}>
       <label htmlFor={`${id}-q`} className="sr-only">Search a gene</label>
-      <input id={`${id}-q`} role="combobox" aria-expanded={open && results.length > 0} aria-controls={id} autoComplete="off" spellCheck={false}
-        value={q} placeholder="Search a gene, for example Homer1"
-        onChange={(e) => { setQ(e.target.value); setOpen(true); setActive(0); }}
-        onFocus={() => setOpen(true)}
-        onBlur={() => setTimeout(() => setOpen(false), 120)}
-        onKeyDown={(e) => {
-          if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => Math.min(a + 1, results.length - 1)); }
-          else if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => Math.max(a - 1, 0)); }
-          else if (e.key === "Enter" && results[active] !== undefined) choose(results[active]);
-          else if (e.key === "Escape") setOpen(false);
-        }}
-        className="w-full rounded-lg border border-line bg-[color-mix(in_srgb,var(--surface)_80%,transparent)] px-4 py-3 text-base text-ink shadow-soft outline-none backdrop-blur-sm transition-colors placeholder:text-muted focus:border-support" />
+      <div className="relative">
+        <svg className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-faint" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
+          <circle cx="7" cy="7" r="4.5" /><path d="m10.5 10.5 3 3" strokeLinecap="round" />
+        </svg>
+        <input id={`${id}-q`} role="combobox" aria-expanded={open && results.length > 0} aria-controls={id} autoComplete="off" spellCheck={false}
+          value={q} placeholder="Search a gene"
+          onChange={(e) => { setQ(e.target.value); setOpen(true); setActive(0); }}
+          onFocus={() => setOpen(true)}
+          onBlur={() => setTimeout(() => setOpen(false), 120)}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => Math.min(a + 1, results.length - 1)); }
+            else if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => Math.max(a - 1, 0)); }
+            else if (e.key === "Enter" && results[active] !== undefined) choose(results[active]);
+            else if (e.key === "Escape") setOpen(false);
+          }}
+          className="h-10 w-full rounded-lg border border-line-strong bg-surface pl-9 pr-3 text-sm text-ink outline-none transition-colors placeholder:text-faint focus:border-support" />
+      </div>
       {open && results.length > 0 && genes && (
-        <div className="absolute inset-x-0 top-full z-20 mt-2 overflow-hidden rounded-lg border border-line bg-surface shadow-soft">
-          <AnimatedList id={id} rows={results.map((i) => ({ key: String(i), main: genes.symbol[i], side: genes.human[i] ? `human ${genes.human[i]}` : undefined }))}
-            active={active} onPick={(k) => choose(results[k])} onHover={setActive} />
-        </div>
+        <ul id={id} role="listbox" className="absolute inset-x-0 top-11 z-20 flex flex-col gap-0.5 rounded-lg border border-line-strong bg-raised p-1 shadow-soft">
+          {results.map((i, k) => (
+            <li key={i} role="option" aria-selected={k === active} onMouseDown={(e) => { e.preventDefault(); choose(i); }} onMouseEnter={() => setActive(k)}
+              className={`flex h-8 cursor-pointer items-center justify-between gap-4 rounded-md px-2 text-sm ${k === active ? "bg-surface text-ink" : "text-muted"}`}>
+              <span>{genes.symbol[i]}</span>
+              {genes.human[i] && <span className="font-mono text-xs text-faint">{genes.human[i]}</span>}
+            </li>
+          ))}
+        </ul>
       )}
-      {empty && <p className="absolute top-full mt-2 text-sm text-muted">No gene matches “{q.trim()}”</p>}
-      <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm">
-        <span className="text-muted">Try</span>
+      {empty && <p className="absolute top-12 text-sm text-muted">No gene matches “{q.trim()}”</p>}
+      <div className={`mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs ${compact ? "" : "justify-center"}`}>
+        <span className="text-faint">Try</span>
         {EXAMPLES.map((g) => {
           const i = genes?.bySymbol.get(g.toUpperCase());
           return (
             <button key={g} type="button" disabled={i === undefined} onClick={() => i !== undefined && choose(i)}
-              className={`press transition-colors ${i === selected ? "text-accent" : "text-support hover:text-ink"}`}>
+              className={`font-mono transition-colors ${i === selected ? "text-accent" : "text-muted hover:text-ink"}`}>
               {g}
             </button>
           );

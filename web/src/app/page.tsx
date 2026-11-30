@@ -1,21 +1,21 @@
-// Home page: "A night in the brain", a scrolling story anyone can follow.
-// The story walks from staying up late to what catch-up sleep repairs, on a sky of 16,624 genes.
-// After the story, a lookup lets people open any single gene and see every mouse.
+// Home page: the gene viewer, with the full record of the selected gene underneath.
+// Opens straight onto the data: no story to scroll through, every control on the first screen.
 // Methods, statistics and limits for scientists live on the How it works page.
 // Nothing shows until the data and fonts are ready, then the page fades in once.
+// The old /playground address redirects here.
 import { GeneLookup } from "@/components/home/GeneLookup";
-import { Story } from "@/components/story/Story";
 import { Footer } from "@/components/ui/Footer";
 import { Ready } from "@/components/ui/Ready";
 import { TopBar } from "@/components/ui/TopBar";
+import { Viewer } from "@/components/viewer/Viewer";
 
 export default function Home() {
   return (
     <>
       <TopBar />
       <Ready>
-        <main className="flex flex-col gap-16">
-          <Story />
+        <main className="flex flex-col gap-12">
+          <Viewer />
           <GeneLookup />
         </main>
         <Footer />

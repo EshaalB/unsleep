@@ -1,6 +1,6 @@
 /* Base styles for the whole site, built on the tokens in tokens.css.
-   Maps tokens to Tailwind names and sets six type sizes and three weights.
-   Headings use Fraunces; everything else uses General Sans with tabular numbers.
+   Maps tokens to Tailwind names and sets six type sizes and two weights.
+   General Sans for all text; JetBrains Mono (font-display) for figures, axes and meta.
    Shared pieces: the baseline hairline, press feedback, the reveal panel and sliders.
    Motion is short and eased, and switched off for reduced motion or theme changes. */
 @import "tailwindcss";
@@ -18,13 +18,15 @@
   --color-accent: var(--accent);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
+  --color-faint: var(--faint);
   --color-rescued: var(--fate-rescued);
   --color-persistent: var(--fate-persistent);
   --color-recovery: var(--fate-recovery);
   --color-unclear: var(--fate-unclear);
   --color-unaffected: var(--fate-unaffected);
   --font-sans: var(--font-general), system-ui, sans-serif;
-  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-display: var(--font-jb), ui-monospace, monospace;
+  --font-mono: var(--font-jb), ui-monospace, monospace;
   --text-xs: 12px;
   --text-sm: 14px;
   --text-base: 16px;
@@ -38,28 +40,17 @@ html {
   background: var(--canvas);
 }
 
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
 body {
   min-height: 100svh;
   color: var(--ink);
   font-family: var(--font-general), system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
-  background:
-    radial-gradient(120% 60% at 70% -10%, var(--tint) 0%, transparent 60%),
-    var(--canvas);
+  background: var(--canvas);
 }
 
 h1, h2, h3 {
-  font-family: var(--font-fraunces), Georgia, serif;
-  font-variation-settings: "SOFT" 50, "WONK" 0;
   font-weight: 500;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
@@ -106,7 +97,6 @@ input[type="range"].range::-webkit-slider-thumb {
   margin-top: -7px;
   border-radius: 999px;
   background: var(--accent);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35);
 }
 input[type="range"].range::-moz-range-thumb {
   width: 16px;

@@ -5,6 +5,7 @@
 // A focus set brightens one group of stars and dims the rest; lines join a constellation.
 import { scaleLinear, scaleSqrt } from "d3-scale";
 import type { GeneData } from "./data";
+import type { Fate } from "./classify";
 import type { Palette } from "./palette";
 
 export interface Sky {
@@ -13,11 +14,11 @@ export interface Sky {
 }
 
 export interface SkyState {
-  t: number;
-  chart: number;
+  t: number; chart: number;
   focus: Set<number> | null;
   lines: [number, number][];
   selected: number | null;
+  tone?: Fate;
 }
 
 const hash = (i: number, s: number) => {
@@ -90,7 +91,7 @@ export function drawSky(ctx: CanvasRenderingContext2D, W: number, H: number, sky
     ctx.beginPath(); ctx.moveTo(cx(0), m.t); ctx.lineTo(cx(0), H - m.b); ctx.stroke();
     ctx.setLineDash([]);
     ctx.fillStyle = p.muted;
-    ctx.font = `400 13px ${p.sans}`;
+    ctx.font = `400 11px ${p.mono}`;
     ctx.textAlign = "left"; ctx.fillText("turned down", m.l, H - m.b + 24);
     ctx.textAlign = "right"; ctx.fillText("turned up", W - m.r, H - m.b + 24);
     ctx.textAlign = "center"; ctx.fillText("normal", cx(0), H - m.b + 24);
@@ -100,6 +101,7 @@ export function drawSky(ctx: CanvasRenderingContext2D, W: number, H: number, sky
     ctx.textAlign = "right"; ctx.fillText("below this line could be chance", W - m.r, cy(cut) + 18);
   }
   const lit = new Path2D(), hot = new Path2D();
+  const hotR = s.focus && s.focus.size > 200 ? 1.8 : 2.6;
   const dim = s.focus ? 0.35 : 1;
   const tiers = [0.22, 0.45, 0.85];
   ctx.fillStyle = p.muted;
@@ -119,7 +121,7 @@ export function drawSky(ctx: CanvasRenderingContext2D, W: number, H: number, sky
     const focusMe = s.focus?.has(sky.idx[j]) ?? false;
     if (!focusMe && at(sky.n, j, s.t) <= cut) continue;
     const [x, y] = pos(j);
-    const r = focusMe ? 2.6 : sky.r[j] * shrink * (1 + k * 0.3);
+    const r = focusMe ? hotR : sky.r[j] * shrink * (1 + k * 0.3);
     const target = focusMe ? hot : lit;
     target.moveTo(x + r, y);
     target.arc(x, y, r, 0, Math.PI * 2);
@@ -136,7 +138,7 @@ export function drawSky(ctx: CanvasRenderingContext2D, W: number, H: number, sky
     }
     ctx.stroke();
   }
-  ctx.globalAlpha = 1; ctx.fillStyle = p.ink; ctx.fill(hot);
+  ctx.globalAlpha = 1; ctx.fillStyle = s.tone ? p.fate[s.tone] : p.ink; ctx.fill(hot);
   const sel = s.selected === null ? -1 : sky.idx.indexOf(s.selected);
   if (sel >= 0) {
     const [x, y] = pos(sel);

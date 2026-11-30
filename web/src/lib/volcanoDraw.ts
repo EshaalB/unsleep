@@ -28,7 +28,7 @@ export function drawVolcano(ctx: CanvasRenderingContext2D, W: number, H: number,
   const x = scaleLinear().domain([-xMax, xMax]).range([M.l, W - M.r]).clamp(true);
   const y = scaleSqrt().domain([0, yMax]).range([H - M.b, M.t]).nice();
   ctx.clearRect(0, 0, W, H);
-  ctx.font = `400 12px ${p.sans}`;
+  ctx.font = `400 11px ${p.mono}`;
   ctx.fillStyle = p.muted;
   ctx.strokeStyle = p.line;
   ctx.textAlign = "right";

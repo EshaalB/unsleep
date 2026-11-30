@@ -1,8 +1,8 @@
 // Top bar shown on every page: logo, page links and the theme switch.
 // The logo is a crescent moon resting on the baseline, the site's signature line.
 // The current page is marked with a coral underline so people know where they are.
-// The theme icon crossfades through a blur instead of swapping abruptly.
-// The bar is lightly glassy so the page shows through when scrolling.
+// The theme icon crossfades instead of swapping abruptly.
+// The bar is solid canvas with a hairline, so content never smears under it.
 "use client";
 
 import Link from "next/link";
@@ -10,8 +10,7 @@ import { usePathname } from "next/navigation";
 import { useStore } from "@/lib/store";
 
 const LINKS = [
-  { href: "/", label: "Story" },
-  { href: "/playground", label: "Playground" },
+  { href: "/", label: "Explore" },
   { href: "/how-it-works", label: "How it works" },
 ];
 
@@ -25,16 +24,16 @@ export function Logo({ size = 24 }: { size?: number }) {
 }
 
 function ThemeIcon({ night }: { night: boolean }) {
-  const layer = "absolute inset-0 grid place-items-center transition-[opacity,filter,transform] duration-300";
+  const layer = "absolute inset-0 grid place-items-center transition-opacity duration-200";
   return (
     <span className="relative block size-4">
-      <span className={layer} style={{ opacity: night ? 1 : 0, filter: night ? "none" : "blur(4px)", transform: night ? "none" : "scale(0.9)" }}>
+      <span className={layer} style={{ opacity: night ? 1 : 0 }}>
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
           <circle cx="8" cy="8" r="3" />
           <path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1" />
         </svg>
       </span>
-      <span className={layer} style={{ opacity: night ? 0 : 1, filter: night ? "blur(4px)" : "none", transform: night ? "scale(0.9)" : "none" }}>
+      <span className={layer} style={{ opacity: night ? 0 : 1 }}>
         <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden>
           <path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7Z" />
         </svg>
@@ -47,11 +46,11 @@ export function TopBar() {
   const { theme, setTheme } = useStore();
   const path = usePathname();
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-[color-mix(in_srgb,var(--canvas)_78%,transparent)] backdrop-blur-sm">
-      <div className="mx-auto flex h-14 max-w-6xl items-center gap-5 px-4 sm:gap-8 md:px-8">
+    <header className="sticky top-0 z-30 border-b border-line bg-canvas">
+      <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-6 px-4 sm:gap-8 md:px-8">
         <Link href="/" aria-label="Unsleep home" className="flex items-center gap-2">
           <Logo />
-          <span className="hidden font-display text-lg text-ink sm:inline">Unsleep</span>
+          <span className="hidden text-base font-medium text-ink sm:inline">Unsleep</span>
         </Link>
         <nav className="flex gap-4 whitespace-nowrap text-sm sm:gap-6" aria-label="Pages">
           {LINKS.map((l) => {

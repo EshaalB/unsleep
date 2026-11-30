@@ -7,7 +7,7 @@ import Link from "next/link";
 
 export function Footer() {
   return (
-    <footer className="mx-auto mt-24 w-full max-w-6xl px-4 pb-10 md:px-8">
+    <footer className="mx-auto mt-24 w-full max-w-[1440px] px-4 pb-10 md:px-8">
       <div className="baseline" />
       <div className="mt-6 flex flex-col gap-2 text-sm text-muted md:flex-row md:justify-between">
         <p>

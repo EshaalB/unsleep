@@ -18,7 +18,7 @@ export interface Palette {
   fate: Record<Fate, string>;
   fateByCode: string[];
   sans: string;
-  serif: string;
+  mono: string;
 }
 
 export function readPalette(): Palette {
@@ -38,7 +38,7 @@ export function readPalette(): Palette {
     fate,
     fateByCode: FATE_LIST.map((f) => fate[f]),
     sans: v("--font-general") || "sans-serif",
-    serif: v("--font-fraunces") || "serif",
+    mono: v("--font-jb") || "monospace",
   };
 }
 

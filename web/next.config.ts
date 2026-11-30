@@ -2,7 +2,7 @@
 // Compiles Tailwind through Turbopack and keeps the Next 16 caching defaults.
 // Sends security headers on every response: no sniffing, no referrer, no framing.
 // The content security policy only allows this site's own scripts, styles, fonts and data.
-// Development also allows eval, which React needs for fast refresh.
+// Development also allows eval for fast refresh; the old /playground address redirects home.
 import type { NextConfig } from "next";
 
 const dev = process.env.NODE_ENV !== "production";
@@ -28,6 +28,9 @@ const nextConfig: NextConfig = {
     rules: {
       "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" },
     },
+  },
+  redirects() {
+    return Promise.resolve([{ source: "/playground", destination: "/", permanent: true }]);
   },
   headers() {
     return [
