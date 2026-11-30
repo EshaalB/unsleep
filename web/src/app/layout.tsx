@@ -1,37 +1,35 @@
+// Root layout shared by every page of the site.
+// Loads Fraunces for headings and the self-hosted General Sans for everything else.
+// Sets the night or day theme before first paint so the page never flashes.
+// Wraps pages in the data store and adds smooth wheel scrolling on desktop.
+// Holds the page title and description used by search engines and link previews.
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Fraunces } from "next/font/google";
+import localFont from "next/font/local";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { StoreProvider } from "@/lib/store";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-const serif = Instrument_Serif({
-  variable: "--font-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-});
+const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], axes: ["SOFT", "WONK", "opsz"] });
+const general = localFont({ src: "./fonts/GeneralSans-Variable.woff2", variable: "--font-general", weight: "400 600" });
 
 export const metadata: Metadata = {
   title: "Unsleep: what sleep repairs in the brain",
-  description:
-    "An interactive explorer of mouse brain RNA-seq after sleep deprivation and recovery sleep. Which genes does sleep put back, and which stay disrupted?",
+  description: "Explore how 16,624 mouse brain genes respond to a lost night of sleep, and which ones catch-up sleep puts back.",
 };
 
-// Set the theme before first paint so there is no flash of the wrong theme.
-const themeScript = `try{var t=localStorage.getItem('unsleep-theme');if(t!=='day'&&t!=='night'){t=matchMedia('(prefers-color-scheme: light)').matches?'day':'night'}document.documentElement.dataset.theme=t}catch(e){}`;
+const themeScript = `try{var t=localStorage.getItem('unsleep-theme');if(t!=='day'&&t!=='night')t='night';document.documentElement.dataset.theme=t}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      data-theme="night"
-      suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${serif.variable} antialiased`}
-    >
+    <html lang="en" data-theme="night" suppressHydrationWarning className={`${fraunces.variable} ${general.variable} antialiased`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <SmoothScroll />
+        <StoreProvider>{children}</StoreProvider>
+      </body>
     </html>
   );
 }

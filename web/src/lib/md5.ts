@@ -1,4 +1,8 @@
-// Minimal MD5 (RFC 1321) for ASCII strings — used only to find which data shard a gene lives in.
+// Minimal MD5 hash for short ASCII strings, with no dependencies.
+// The pipeline puts each gene's detail file in shard md5(SYMBOL) mod 64.
+// The browser repeats that hash to know which shard file to fetch.
+// Follows RFC 1321 and returns a 32-character lowercase hex string.
+// Only used for routing requests, never for anything security related.
 export function md5(str: string): string {
   const k = new Uint32Array(64);
   for (let i = 0; i < 64; i++) k[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 2 ** 32) >>> 0;

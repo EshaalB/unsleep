@@ -1,4 +1,10 @@
+// Two small React hooks shared by the charts.
+// useSize reports an element's width and height as it resizes.
+// Canvas charts use it to redraw at the right size.
+// usePrefersReducedMotion follows the operating system motion setting.
+// Animations are skipped when the user has asked for reduced motion.
 "use client";
+
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 export function useSize<T extends HTMLElement>() {

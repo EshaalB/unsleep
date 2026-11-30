@@ -1,38 +1,44 @@
+// Reads the colour and font tokens from CSS so canvas drawings match the page.
+// Canvas cannot use CSS variables directly, so each draw call asks for a palette.
+// Provides a diverging colour for fold changes: blue for down, coral for up.
+// Sizes a canvas for sharp lines on high-density screens.
+// Used by the night chart, the explorer chart and the heatmap.
 import { FATE_LIST, type Fate } from "./classify";
 
 export interface Palette {
-  bg: string;
   ink: string;
-  ink2: string;
-  ink3: string;
+  muted: string;
   line: string;
+  lineStrong: string;
+  support: string;
+  accent: string;
   up: string;
   down: string;
   cell: string;
   fate: Record<Fate, string>;
   fateByCode: string[];
-  mono: string;
+  sans: string;
   serif: string;
 }
 
-/** Canvas can't read Tailwind classes, so it reads the same CSS tokens the DOM uses. */
 export function readPalette(): Palette {
   const cs = getComputedStyle(document.documentElement);
   const v = (n: string) => cs.getPropertyValue(n).trim();
   const fate = Object.fromEntries(FATE_LIST.map((f) => [f, v(`--fate-${f}`)])) as Record<Fate, string>;
   return {
-    bg: v("--bg"),
     ink: v("--ink"),
-    ink2: v("--ink-2"),
-    ink3: v("--ink-3"),
+    muted: v("--muted"),
     line: v("--line"),
+    lineStrong: v("--line-strong"),
+    support: v("--support"),
+    accent: v("--accent"),
     up: v("--up"),
     down: v("--down"),
     cell: v("--cell"),
     fate,
     fateByCode: FATE_LIST.map((f) => fate[f]),
-    mono: v("--font-geist-mono") || "monospace",
-    serif: v("--font-serif") || "serif",
+    sans: v("--font-general") || "sans-serif",
+    serif: v("--font-fraunces") || "serif",
   };
 }
 
@@ -42,7 +48,6 @@ function hexToRgb(h: string): [number, number, number] {
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
 
-/** Diverging color: down ← cell → up, t in [-1, 1]. */
 export function diverging(p: Palette, t: number): string {
   const a = hexToRgb(p.cell);
   const b = hexToRgb(t < 0 ? p.down : p.up);
@@ -51,7 +56,6 @@ export function diverging(p: Palette, t: number): string {
   return `rgb(${c[0]},${c[1]},${c[2]})`;
 }
 
-/** Size a canvas for crisp drawing on high-DPI screens. */
 export function fitCanvas(canvas: HTMLCanvasElement, w: number, h: number) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   canvas.width = Math.round(w * dpr);

@@ -1,42 +1,47 @@
+// Sorts every gene into a fate after sleep loss and recovery sleep.
+// The rules match classify() in the Python pipeline so both give identical counts.
+// A gene is rescued only if it is no longer different and its change at least halved.
+// Thresholds can change in the browser, so classification runs over typed arrays.
+// Also holds the short name and the plain and statistical description of each fate.
 import type { ContrastId, GeneData } from "./data";
 
-/** Mirrors classify() in pipeline/run_pipeline.py so sliders reclassify live. */
 export type Fate = "rescued" | "persistent" | "overshoot" | "recovery" | "unclear" | "unaffected" | "na";
 
-export const FATES: Fate[] = ["rescued", "unclear", "persistent", "overshoot", "recovery", "unaffected"];
+export const FATE_LIST: Fate[] = ["na", "unaffected", "rescued", "unclear", "persistent", "overshoot", "recovery"];
+export const FATE_CODE = Object.fromEntries(FATE_LIST.map((f, i) => [f, i])) as Record<Fate, number>;
 
-export const FATE_INFO: Record<Fate, { name: string; plain: string; sci: string }> = {
+export const FATE_INFO: Record<Fate, { name: string; plain: string; stats: string }> = {
   rescued: {
     name: "Rescued",
-    plain: "Knocked off balance by sleep loss, then put back by sleep.",
-    sci: "FDR < α in SD vs HC; not significant in RS vs time-matched HC, and |LFC| at least halved.",
+    plain: "Moved by sleep loss, then back to normal after sleep",
+    stats: "FDR < α after sleep loss; not significant after recovery, and the fold change at least halved",
   },
   unclear: {
     name: "Not sure yet",
-    plain: "Probably healing, but still partly off. The data can't tell yet.",
-    sci: "Significant in SD; not significant after RS, but |LFC_RS| > ½ |LFC_SD| (absence of evidence ≠ evidence of return).",
+    plain: "No longer clearly different, but only partly back",
+    stats: "FDR < α after sleep loss; not significant after recovery, but more than half the change remains",
   },
   persistent: {
     name: "Still disrupted",
-    plain: "Sleep didn't fix it. Still off even after catching up.",
-    sci: "Significant in both SD vs HC and RS vs HC, same sign.",
+    plain: "Still moved after catch-up sleep",
+    stats: "FDR < α after sleep loss and after recovery, same direction",
   },
   overshoot: {
     name: "Overshoot",
-    plain: "Swung past normal the other way during recovery.",
-    sci: "Significant in both contrasts with opposite signs.",
+    plain: "Swung past normal the other way during recovery",
+    stats: "FDR < α in both comparisons, opposite directions",
   },
   recovery: {
-    name: "Changed by sleep itself",
-    plain: "Untouched by staying awake, but changed by the catch-up sleep.",
-    sci: "Not significant in SD; significant in RS vs HC.",
+    name: "New after sleep",
+    plain: "Left alone by sleep loss, changed by the catch-up sleep",
+    stats: "Not significant after sleep loss; FDR < α after recovery",
   },
   unaffected: {
     name: "Unaffected",
-    plain: "Carried on as normal the whole time.",
-    sci: "Not significant in either contrast.",
+    plain: "Stayed normal the whole time",
+    stats: "Not significant in either comparison",
   },
-  na: { name: "Not tested", plain: "Too lowly expressed to judge.", sci: "Filtered (low counts) or NA padj." },
+  na: { name: "Not measured", plain: "Too few reads to judge", stats: "Filtered for low counts or no adjusted p-value" },
 };
 
 export interface Thresholds {
@@ -46,12 +51,7 @@ export interface Thresholds {
 
 export const DEFAULT_THRESHOLDS: Thresholds = { alpha: 0.05, minLfc: 0 };
 
-export function classifyAll(
-  g: GeneData,
-  sd: ContrastId,
-  rs: ContrastId,
-  { alpha, minLfc }: Thresholds,
-): Uint8Array {
+export function classifyAll(g: GeneData, sd: ContrastId, rs: ContrastId, { alpha, minLfc }: Thresholds): Uint8Array {
   const cut = -Math.log10(alpha);
   const out = new Uint8Array(g.n);
   const L1 = g.lfc[sd], N1 = g.nlp[sd], L2 = g.lfc[rs], N2 = g.nlp[rs];
@@ -71,9 +71,6 @@ export function classifyAll(
   }
   return out;
 }
-
-export const FATE_LIST: Fate[] = ["na", "unaffected", "rescued", "unclear", "persistent", "overshoot", "recovery"];
-export const FATE_CODE = Object.fromEntries(FATE_LIST.map((f, i) => [f, i])) as Record<Fate, number>;
 
 export function countFates(codes: Uint8Array): Record<Fate, number> {
   const c = Object.fromEntries(FATE_LIST.map((f) => [f, 0])) as Record<Fate, number>;

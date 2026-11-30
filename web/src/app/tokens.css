@@ -1,0 +1,57 @@
+/* Colour tokens for the night and day themes.
+   Night is the default: deep midnight canvas, twilight surfaces, cornflower support.
+   Day swaps the same names for alabaster, white and periwinkle.
+   Fate colours carry meaning only; coral is also the single action colour.
+   Shadows are four faint layers instead of one heavy one. */
+:root,
+:root[data-theme="night"] {
+  --canvas: #0f162e;
+  --tint: #16204a;
+  --surface: #19244a;
+  --raised: #2b438d;
+  --support: #88a2ff;
+  --line: rgb(136 162 255 / 0.2);
+  --line-strong: rgb(136 162 255 / 0.36);
+  --accent: #ef7b6c;
+  --accent-deep: #e0614f;
+  --ink: #f1f4fa;
+  --muted: #a3b1d6;
+  --fate-rescued: #88a2ff;
+  --fate-persistent: #ef7b6c;
+  --fate-recovery: #5eead4;
+  --fate-unclear: #a3706a;
+  --fate-overshoot: #f1f4fa;
+  --fate-unaffected: #2c3a66;
+  --fate-na: #1d2850;
+  --up: #ef7b6c;
+  --down: #88a2ff;
+  --cell: #1d2850;
+  --shadow: 0 1px 1px rgb(4 8 24 / 0.25), 0 2px 4px rgb(4 8 24 / 0.2), 0 8px 16px rgb(4 8 24 / 0.18), 0 16px 32px rgb(4 8 24 / 0.14);
+  color-scheme: dark;
+}
+
+:root[data-theme="day"] {
+  --canvas: #f7f9fc;
+  --tint: #eef2ff;
+  --surface: #ffffff;
+  --raised: #eef2ff;
+  --support: #6c85e8;
+  --line: rgb(108 133 232 / 0.22);
+  --line-strong: rgb(108 133 232 / 0.4);
+  --accent: #bb3f2e;
+  --accent-deep: #9f3324;
+  --ink: #131b3a;
+  --muted: #4b587c;
+  --fate-rescued: #4f6bd8;
+  --fate-persistent: #bb3f2e;
+  --fate-recovery: #0d9488;
+  --fate-unclear: #d4a29a;
+  --fate-overshoot: #131b3a;
+  --fate-unaffected: #d5dbec;
+  --fate-na: #e6eaf5;
+  --up: #bb3f2e;
+  --down: #4f6bd8;
+  --cell: #e6eaf5;
+  --shadow: 0 1px 1px rgb(19 27 58 / 0.04), 0 2px 4px rgb(19 27 58 / 0.04), 0 8px 16px rgb(19 27 58 / 0.05), 0 16px 32px rgb(19 27 58 / 0.05);
+  color-scheme: light;
+}

@@ -1,0 +1,62 @@
+/* Motion rules shared across the site: press feedback, reveals and entrances.
+   Buttons shrink to 0.97 when pressed; reveal panels grow from zero height.
+   The page fades in once when ready; step text slides in the direction of travel.
+   Only transform, opacity and grid rows animate, with ease-out curves.
+   Everything here switches off when the user asks for reduced motion. */
+.press {
+  transition: transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+.reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.reveal[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.reveal > div {
+  overflow: hidden;
+}
+
+.app-in {
+  animation: app-in 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes app-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes slide-r {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+}
+@keyframes slide-l {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+}
+@keyframes load {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press,
+  .reveal,
+  .app-in {
+    transition: none;
+    animation: none;
+  }
+}

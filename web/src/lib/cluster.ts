@@ -1,11 +1,11 @@
-/**
- * Average-linkage hierarchical clustering (UPGMA) on Euclidean distance.
- * Small n (≤ 100 rows), so the simple O(n³) version is plenty fast.
- * Returns the leaf order and dendrogram line segments in [0,1] height units.
- */
+// Average-linkage hierarchical clustering (UPGMA) for the heatmap rows.
+// Distances are Euclidean between each gene's fold changes across conditions.
+// Repeatedly merges the two closest groups until one tree remains.
+// Returns the leaf order plus the line segments needed to draw the tree.
+// Built for small inputs of about forty rows, so the simple method is fast enough.
 export interface Dendro {
   order: number[];
-  links: { a: number; b: number; h: number; ya: number; yb: number }[]; // ya/yb = leaf-position centres of children
+  links: { a: number; b: number; h: number; ya: number; yb: number }[];
   maxH: number;
 }
 
@@ -38,7 +38,6 @@ export function cluster(rows: number[][]): Dendro {
   const root = nodes[0];
   const order: number[] = [];
   const links: Dendro["links"] = [];
-  // returns the vertical centre of a node in leaf-index units
   const walk = (node: Node): number => {
     if (!node.left || !node.right) {
       order.push(node.members[0]);
