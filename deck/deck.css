@@ -103,7 +103,7 @@ em { font-style: italic; }
   .stage { position: static; transform: none !important; height: auto; overflow: visible; background: none; }
   .slide { position: relative; width: 1920px; height: 1080px; opacity: 1; visibility: visible; transition: none; break-after: page;
     background: radial-gradient(110% 70% at 80% -10%, var(--tint) 0%, transparent 60%), var(--canvas); }
-  .notes-panel, .hint { display: none !important; }
+  .notes-panel, .hint, .edit-ui { display: none !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 .table .r { white-space: nowrap; text-align: right; padding-right: 0; padding-left: 32px; }
@@ -113,3 +113,18 @@ code { font-family: ui-monospace, Consolas, monospace; color: var(--support); }
 .refs { list-style: none; display: flex; flex-direction: column; gap: 14px; }
 .refs li { font-size: 48px; line-height: 1.25; padding-left: 40px; text-indent: -40px; }
 .nw th, .nw td:first-child { white-space: nowrap; }
+.edit-bar { position: fixed; left: 16px; top: 10px; display: flex; gap: 4px; align-items: center; padding: 4px; border-radius: 10px; z-index: 20;
+  background: #0b1020f2; border: 1px solid #2b438d; font: 14px "General Sans", sans-serif; opacity: 0.35; transition: opacity 150ms;
+  white-space: nowrap; max-width: calc(100vw - 32px); overflow-x: auto; scrollbar-width: none; }
+.editing .hint { display: none; }
+.edit-bar:hover, .editing .edit-bar { opacity: 1; }
+:fullscreen body:not(.editing) .edit-bar { display: none; }
+.edit-bar button { font: inherit; color: #e6ebf7; background: none; border: 0; padding: 6px 10px; border-radius: 6px; cursor: pointer; }
+.edit-bar button:hover { background: #19244a; }
+.edit-bar [data-edit-only] { display: none; }
+.editing .edit-bar [data-edit-only] { display: inline-block; }
+.edit-status { color: #a3b1d6; padding: 0 8px; }
+.editing .slide [contenteditable="true"], .editing .slide:focus { outline: none; }
+.editing .slide :is(h1, h2, p, li, td, th, figcaption, .node, .flow div):hover { outline: 2px dashed var(--line); outline-offset: 4px; }
+.editing .slide img { cursor: copy; }
+.editing .notes-panel { border-top-color: var(--accent); }

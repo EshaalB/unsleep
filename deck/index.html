@@ -2,7 +2,7 @@
      Open this file in Chrome or Edge. Arrows move, F is full screen, N shows notes, T switches night and day.
      To save a PDF: Ctrl+P, destination Save as PDF, turn on Background graphics, margins None.
      Every number on these slides comes from pipeline/results and web/public/data/summary.json.
-     Edit a slide by changing its text below; layout and footers are handled by deck.css and deck.js. -->
+     To edit, press E in the browser (or change the text below); Save writes this file back. -->
 <!doctype html>
 <html lang="en" data-theme="night">
 <head>
@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="deck.css">
 </head>
 <body>
-<div class="hint">Arrows to move, N notes, F full screen, T theme</div>
+<div class="hint">Arrows to move, N notes, F full screen, T theme, E edit</div>
 <div class="stage">
 
 <section class="slide" data-section="Introduction" style="justify-content:center;gap:40px">
@@ -231,33 +231,31 @@
 </section>
 
 <section class="slide" data-section="Visuals and Delivery">
-  <h2>Each gene is a star; changed genes light up</h2>
-  <div class="row" style="gap:40px">
-    <figure class="grow"><img class="shot" src="img/story-night.png" alt="Night sky of 16,624 genes after 5 hours awake, with changed genes lit in coral"><figcaption class="muted cap">5 h awake: 5,110 lit</figcaption></figure>
-    <figure class="grow"><img class="shot" src="img/story-teams.png" alt="The 34 protein repair genes joined as a constellation"><figcaption class="muted cap">A pathway drawn as a constellation</figcaption></figure>
-  </div>
-  <aside class="notes">7:35. The story scrolls through nine steps. Scrolling scrubs time: hours awake, then hours of sleep, and stars dim as genes recover. Pathway groups from the enrichment are drawn as constellations.</aside>
+  <h2>The viewer: every gene on one screen</h2>
+  <img class="shot" src="img/viewer-volcano.png" alt="Unsleep viewer showing headline figures, the volcano plot with still-disrupted genes highlighted, a timeline and the fate panel" style="max-height:700px;width:auto;align-self:center">
+  <aside class="notes">7:35. The site opens straight onto the data. Top row: the five headline figures. Centre: all 16,624 genes, shown as a field or as the volcano plot; both use the same points, so switching keeps every gene in place. Bottom: a timeline from 0 to 5 h awake, then 2 h of recovery sleep, with a live count of changed genes. Right: the fate split after 2 h; here "Still disrupted" is highlighted.</aside>
 </section>
 
 <section class="slide" data-section="Visuals and Delivery">
-  <h2>Same points, rearranged as a volcano plot</h2>
+  <h2>Pathways and single genes</h2>
   <div class="row" style="gap:40px">
-    <figure class="grow"><img class="shot" src="img/story-chart.png" alt="Stars move into a volcano plot of log2 fold change against certainty"><figcaption class="muted cap">Story ends on the standard chart</figcaption></figure>
-    <figure class="grow"><img class="shot" src="img/playground.png" alt="Playground with the cholesterol genes highlighted and a timeline control"><figcaption class="muted cap">Playground: scrub time, pick a gene</figcaption></figure>
+    <figure class="grow"><img class="shot" src="img/viewer-pathway.png" alt="The 34 ER protein folding genes joined and highlighted in the field"><figcaption class="muted cap">ER protein folding, 34 genes</figcaption></figure>
+    <figure class="grow"><img class="shot" src="img/viewer-record.png" alt="Gene record for Homer1 with its fate, timeline and per-mouse values"><figcaption class="muted cap">Gene record: Homer1</figcaption></figure>
   </div>
-  <aside class="notes">8:05. The stars animate into a volcano plot so lay viewers and scientists see the same data. The playground has a timeline from 0 to 7 hours, a sky or chart switch, team filters and gene search by mouse or human symbol.</aside>
+  <aside class="notes">8:05. Live demo if possible. Clicking a pathway lights up the exact genes g:Profiler reported for that term. Searching a gene, by mouse or human symbol, opens its record: fate at 2 h and 6 h, fold change over time in both labs, and every mouse's normalised value.</aside>
 </section>
 
 <section class="slide" data-section="Visuals and Delivery">
   <h2>Design decisions</h2>
-  <table class="table">
+  <table class="table tight">
     <tr><th>Decision</th><th>Reason</th></tr>
-    <tr><td>One number and one sentence per step</td><td>Statistics sit behind “What does that mean?”</td></tr>
-    <tr><td>Coral against blue</td><td>Distinct for common colour blindness</td></tr>
-    <tr><td>16,624 points on one canvas</td><td>Stays smooth; no server needed</td></tr>
-    <tr><td>Numbers read from pipeline output</td><td>Slides, site and code cannot drift apart</td></tr>
+    <tr><td>All controls on the first screen</td><td>No scrolling to reach the data</td></tr>
+    <tr><td>Field and volcano share points</td><td>Lay view and standard plot stay linked</td></tr>
+    <tr><td>One 0–7 h timeline</td><td>Loss and recovery in one sequence</td></tr>
+    <tr><td>Coral changed, blue restored</td><td>Colour only carries meaning</td></tr>
+    <tr><td>Figures from pipeline output</td><td>Slides, site and code cannot drift apart</td></tr>
   </table>
-  <aside class="notes">8:35. The How it works page has threshold sliders: changing FDR or adding a fold-change cutoff re-sorts every gene in the browser with the same rule as the Python code.</aside>
+  <aside class="notes">8:35. Neutral graphite surfaces so the data carries the colour; numbers in a monospaced face so columns align. The How it works page has threshold sliders that re-sort every gene in the browser with the same rule as the Python code.</aside>
 </section>
 
 <section class="slide" data-section="Q&amp;A">
@@ -285,5 +283,6 @@
 </div>
 <div class="notes-panel" aria-live="polite"></div>
 <script src="deck.js"></script>
+<script src="edit.js"></script>
 </body>
 </html>
