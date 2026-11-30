@@ -10,7 +10,7 @@ This guide explains the whole project from zero: the biology, the experiment, wh
 > When you stay up late, thousands of genes in your brain change how active they are. I checked which ones go back to normal after you catch up on sleep, and which ones don't.
 
 **For a teacher (30 seconds)**
-> I re-analysed a public mouse dataset in which mice were kept awake for a few hours and then allowed to sleep. For each of about 16,600 genes I tested whether it changed after sleep loss, and whether it was back to normal after recovery sleep. About a third of disrupted genes recover within 2 hours. The ones that don't are mostly protein-repair, stress and cholesterol genes, which matches the published study. I built a website that lets anyone explore every gene.
+> I re-analysed a public mouse dataset in which mice were kept awake for a few hours and then allowed to sleep. For each of about 16,600 genes I tested whether it changed after sleep loss, and whether it was back to normal after recovery sleep. About a third of disrupted genes recover within 2 hours. The ones that don't are mostly protein-repair, stress and cholesterol genes, which matches the published study. I built a website that shows every gene on one screen and lets anyone look up any of them.
 
 **For a scientist (one sentence)**
 > Differential expression (PyDESeq2) of GSE237419 against circadian-matched controls, a rule-based classification of each gene's recovery status, and over-representation analysis, delivered as a static interactive explorer.
@@ -64,7 +64,7 @@ The data is **GSE237419**, free on NCBI GEO, from Popescu et al., *Physiological
 | 4. Correct for many tests (FDR) | Keeps only changes with a false discovery rate below 5% | Testing 16,000 genes at p < 0.05 would give about 800 false hits by chance | Benjamini–Hochberg |
 | 5. Sort into fates | Each gene gets a label (below) | Turns two comparisons into one answer per gene | Same rules in Python and in the website |
 | 6. Pathway check | Asks which known "teams" of genes are over-represented in each group (Gene Ontology, KEGG, Reactome) | Tells you what the genes *do*, and lets you compare with the paper | g:Profiler, hypergeometric test, background = all tested genes |
-| 7. Export | Saves results as small JSON files for the site | No server needed; the site is fast | The site downloads about 0.6 MB |
+| 7. Export | Saves results as small JSON files for the site | No server needed; the site is fast | The site downloads about 0.6 MB, plus one small file per gene record |
 
 **One model per lab:** the two labs were sequenced separately, so comparing their raw numbers would mix up lab differences with biology (a **batch effect**). Each lab gets its own model, and they're only compared at the level of conclusions.
 
@@ -88,7 +88,14 @@ Each gene is compared twice, each time with its own time-matched controls:
 
 ## 5. How to read each picture
 
-**The volcano plot (the main chart)**
+**The viewer (the home page).** Everything is on one screen:
+- **Five figures across the top:** genes measured (16,624), changed after 5 h awake (5,110), back to baseline after 2 h of sleep (36.8%), still changed after 2 h (2,187), changed only by sleep (685).
+- **The gene field:** every gene is one point. Height is its fold change; it turns coral while the change is significant (FDR < 0.05). The **Volcano plot** switch moves the same points into the standard chart.
+- **The timeline:** drag or press play to go from 0 to 5 h awake, then 2 h of recovery sleep. The readout shows how many genes are significantly changed at that moment.
+- **The side panel:** click a fate (rescued, not sure yet, still disrupted, overshoot, changed only by sleep) or one of the five enriched pathways to highlight its genes in its own colour.
+- **Search:** type a mouse or human gene name to pin it and open its record below.
+
+**The volcano plot**
 - Each dot is a gene.
 - **Left–right:** turned down or up. The x axis is the log2 fold change: +1 means doubled, −1 means halved.
 - **Up:** how confident we are it's a reliable change (−log10 FDR).
@@ -97,9 +104,9 @@ Each gene is compared twice, each time with its own time-matched controls:
 
 **The gene timeline:** one gene's change at each time point against the "normal" line. The solid line is lab A, the dashed line is lab B. Filled dots are reliable changes; hollow dots could be chance.
 
-**Each dot is one mouse:** the actual activity of the gene in each animal. Hollow dots are mice that slept, amber dots were kept awake, blue dots were kept awake then allowed to sleep. If the amber dots sit clearly above the hollow ones, the gene was turned up by sleep loss.
+**Each dot is one mouse:** the actual activity of the gene in each animal. Hollow dots are mice that slept, coral dots were kept awake, blue dots were kept awake then allowed to sleep. If the coral dots sit clearly above the hollow ones, the gene was turned up by sleep loss.
 
-**The heatmap:** rows are genes, columns are moments, amber is up and blue is down. The tree on the left groups genes that behave alike (hierarchical clustering, the same family of methods as building phylogenetic trees).
+**The heatmap** (How it works page): rows are genes, columns are moments, coral is up and blue is down. The tree on the left groups genes that behave alike (hierarchical clustering, the same family of methods as building phylogenetic trees).
 
 ---
 
@@ -107,13 +114,14 @@ Each gene is compared twice, each time with its own time-matched controls:
 
 ### RQ1: how much changes, and does a second lab agree?
 - 17% of genes change after 3 h awake, 31.5% after 5 h, 32.5% after 6 h. It almost doubles, then levels off, the same shape as sleep pressure.
-- 2,691 genes changed in **both** labs, and 98.5% of those moved the same direction. That's 3.9× more overlap than chance (Fisher's exact test, p ≈ 10⁻³¹⁷).
-- **Meaning:** the effect is real and reproducible, not a fluke of one lab.
+- 2,733 genes changed in **both** labs (5 h in lab A, 6 h in lab B). 2,691 of them, 98.5%, moved the same direction. The odds ratio for the overlap is 3.91 (Fisher's exact test, p = 3.9 × 10⁻³¹⁷).
+- **Meaning:** the effect holds up across two separate experiments, not a fluke of one lab.
 
 ### RQ2: what does catch-up sleep undo?
-- After 2 h of sleep: 37% of disrupted genes rescued, 20% not sure, 43% still off.
-- After 6 h of sleep (lab B): 57% rescued, 24% still off. This is a different lab, so be careful comparing.
-- **Your own finding:** the bigger a gene's change, the less likely it recovers (32% still off for small changes, 57% for changes over 2×; Mann–Whitney p = 6.8 × 10⁻²¹). Genes turned *down* are also harder to fix (47% vs 40%).
+- After 2 h of sleep (5,076 disrupted genes): 36.8% rescued, 20.1% not sure, 43.1% still off, 0.1% overshoot.
+- After 6 h of sleep (lab B, 5,168 genes): 57.1% rescued, 16.7% not sure, 23.7% still off, 2.5% overshoot. This is a different lab, so be careful comparing.
+- **Your own finding:** the bigger a gene's change, the less likely it recovers (32.1% still off for changes under 1.2×, 57.4% for changes over 2×; Mann–Whitney p = 6.8 × 10⁻²¹). Genes turned *down* are also harder to fix (47.4% vs 39.5% still off, odds ratio 1.45).
+- **Careful:** bigger changes also have more statistical power to stay significant, so part of this pattern could be statistical rather than biological.
 
 ### RQ3: what do the unfixed genes do?
 | Group | What they do | Example genes |
@@ -145,7 +153,7 @@ Each gene is compared twice, each time with its own time-matched controls:
 | GSE211088 as independent validation | Checked and set aside; lab B used instead | Its samples are the same animals as GSE237419's 5 h groups (correlation 0.9999) |
 | clusterProfiler in R | g:Profiler from Python | The same over-representation test on the same GO, KEGG and Reactome databases, without needing R |
 | Three gene groups | Six fates, including "not sure yet" | Not significant isn't proof of normal |
-| Volcano + heatmap + search | All three, plus a guided walkthrough, per-mouse view and threshold sliders | Makes the results understandable without statistics training |
+| Volcano + heatmap + search | All three, plus a one-screen viewer with a timeline, a per-mouse view and threshold sliders | Makes the results readable without statistics training |
 
 All of these improve on the proposal; none of them abandon it. The research question, data, methods family and deliverables are the same.
 
@@ -165,7 +173,19 @@ All of these improve on the proposal; none of them abandon it. The research ques
 
 ---
 
-## 9. Glossary
+## 9. The website and the deck
+
+**Showing the site live**
+1. In the `web` folder run `npm run dev`, then open http://localhost:3000 and let it load once.
+2. Point at the five figures, then press play on the timeline and let it run to 7 h.
+3. Click **Still disrupted**, then switch to **Volcano plot**: the coral genes sit above the dashed line.
+4. Click **ER protein folding** to show a pathway, then search **Homer1** and scroll to its record.
+
+**Editing the slides:** open `deck/index.html` in Chrome or Edge and press **E**. Click any text to change it, double-click a picture to replace it, then press **Save** (or Ctrl+S) and choose `deck/index.html`. **PDF** opens the print dialog: choose Save as PDF, margins None, background graphics on.
+
+---
+
+## 10. Glossary
 
 | Word | Plain meaning |
 |---|---|
@@ -186,12 +206,13 @@ All of these improve on the proposal; none of them abandon it. The research ques
 
 ---
 
-## 10. Test yourself
+## 11. Test yourself
 1. Why can't you compare a mouse kept awake until noon with one that slept and was sampled at 7 am?
 2. Why does the project use FDR instead of plain p-values?
 3. What's the difference between "rescued" and "not sure yet"?
 4. Why was GSE211088 not used as validation?
 5. Name one result that matches the paper and one that is new.
+6. Why could "bigger changes recover less" be partly a statistical effect?
 
 **Answers:**
 1. Many genes change with time of day, so the comparison would mix the clock with sleep loss.
@@ -199,3 +220,4 @@ All of these improve on the proposal; none of them abandon it. The research ques
 3. Both are no longer significant, but rescued genes also moved at least halfway back.
 4. It contains the same animals.
 5. Matches: cholesterol genes stay down. New: bigger changes are less likely to recover.
+6. A large change is far from zero, so even after it shrinks it can still pass the significance cutoff and be counted as still disrupted.
