@@ -1,0 +1,184 @@
+<!-- Design direction board for the next Unsleep rebuild, for review before any code changes.
+     Shows three calm coral options on a live mini sky, the centred layout, and ways to replace text.
+     Lists what to do and what to avoid, each tied to a source found during research.
+     Open in a browser; it uses the deck's fonts and needs no internet except the reference links.
+     Nothing here is final until reviewed. -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unsleep direction board</title>
+<style>
+@font-face { font-family: "Fraunces"; src: url("../deck/fonts/Fraunces-Variable.woff2") format("woff2"); font-weight: 400 600; }
+@font-face { font-family: "General Sans"; src: url("../deck/fonts/GeneralSans-Variable.woff2") format("woff2"); font-weight: 400 600; }
+:root { --canvas:#0f162e; --surface:#19244a; --support:#88a2ff; --line:rgb(136 162 255/.2); --ink:#f1f4fa; --muted:#a3b1d6; --mint:#5eead4; }
+* { box-sizing:border-box; margin:0; }
+body { background:radial-gradient(120% 60% at 50% -10%, #16204a, transparent 60%), var(--canvas); color:var(--ink); font:16px/1.6 "General Sans", system-ui, sans-serif; font-variant-numeric:tabular-nums; }
+main { max-width:1080px; margin:0 auto; padding:72px 24px 120px; display:flex; flex-direction:column; gap:96px; }
+h1,h2,h3 { font-family:"Fraunces", serif; font-weight:500; font-variation-settings:"SOFT" 50; text-wrap:balance; }
+h1 { font-size:48px; line-height:1.05; text-align:center; } h2 { font-size:32px; margin-bottom:8px; } h3 { font-size:20px; }
+.sub { color:var(--muted); text-align:center; max-width:620px; margin:16px auto 0; }
+.muted { color:var(--muted); } .small { font-size:13px; }
+.grid3 { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:20px; margin-top:24px; }
+.card { border:1px solid var(--line); border-radius:16px; background:rgb(25 36 74/.55); padding:20px; display:flex; flex-direction:column; gap:12px; }
+.card canvas { width:100%; height:170px; border-radius:10px; background:#0b1126; }
+.chip { display:inline-flex; align-items:center; gap:8px; font-size:13px; }
+.chip i { width:12px; height:12px; border-radius:50%; display:inline-block; }
+.btn { align-self:flex-start; border:0; border-radius:10px; padding:10px 18px; font:500 15px "General Sans", system-ui, sans-serif; color:#0f162e; box-shadow:inset 0 1px 0 rgb(255 255 255/.3); }
+.pick { font-size:13px; color:var(--support); }
+.frames { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:20px; margin-top:24px; }
+.frames figure { display:flex; flex-direction:column; gap:10px; }
+.frames svg { width:100%; height:auto; border:1px solid var(--line); border-radius:14px; background:#0b1126; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:24px; }
+@media (max-width:720px){ .two { grid-template-columns:1fr; } h1 { font-size:36px; } }
+ul.list { list-style:none; padding:0; display:flex; flex-direction:column; }
+ul.list li { border-top:1px solid var(--line); padding:14px 0; display:grid; grid-template-columns:28px 1fr; gap:8px; }
+ul.list b { font-weight:500; } ul.list .mark { font-weight:600; }
+a { color:var(--support); text-decoration:none; } a:hover { color:var(--ink); }
+.tech { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:16px; margin-top:24px; }
+.tech div { border-top:2px solid var(--support); padding-top:12px; }
+table { width:100%; border-collapse:collapse; margin-top:20px; font-size:15px; }
+td, th { text-align:left; padding:12px 12px 12px 0; border-top:1px solid var(--line); vertical-align:top; }
+th { color:var(--muted); font-weight:400; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Unsleep, the next direction</h1>
+  <p class="sub">Centred, visual first, very little text, smooth motion, and a calm coral instead of amber. Pick a coral and approve the layout before anything is built</p>
+</header>
+
+<section>
+  <h2>1. Three calm corals</h2>
+  <p class="muted">Coral becomes the single action colour and the colour of genes still out of place. Cornflower and mint stay for “settled back” and “new after sleep”. Each preview is the real sky idea with 2,000 sample stars</p>
+  <div class="grid3" id="palettes"></div>
+</section>
+
+<section>
+  <h2>2. Centred layout, the sky first</h2>
+  <p class="muted">One pinned visual in the middle of the screen. Text shrinks to a one-line caption under it. Everything else is told on the visual itself</p>
+  <div class="frames">
+    <figure>
+      <svg viewBox="0 0 320 220" aria-label="Opening frame sketch">
+        <text x="160" y="30" text-anchor="middle" fill="#f1f4fa" font-family="Fraunces" font-size="15">You stayed up late</text>
+        <g fill="#a3b1d6" opacity=".7"><circle cx="70" cy="80" r="1.4"/><circle cx="110" cy="100" r="1"/><circle cx="160" cy="90" r="1.6"/><circle cx="210" cy="75" r="1.2"/><circle cx="250" cy="110" r="1"/><circle cx="130" cy="125" r="1.3"/><circle cx="190" cy="130" r="1"/><circle cx="90" cy="140" r="1.1"/><circle cx="230" cy="145" r="1.4"/></g>
+        <text x="160" y="172" text-anchor="middle" fill="#f1f4fa" font-family="Fraunces" font-size="22">0:00</text>
+        <rect x="110" y="184" width="100" height="22" rx="6" fill="#ef7b6c"/><text x="160" y="199" text-anchor="middle" fill="#0f162e" font-size="10">Hold to stay awake</text>
+      </svg>
+      <figcaption class="small muted">Opening: one line, the sky, a clock and one button, all centred</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 320 220" aria-label="Annotated chapter sketch">
+        <g fill="#a3b1d6" opacity=".5"><circle cx="60" cy="70" r="1"/><circle cx="100" cy="110" r="1"/><circle cx="240" cy="90" r="1"/><circle cx="270" cy="130" r="1"/></g>
+        <g fill="#ef7b6c"><circle cx="150" cy="80" r="2"/><circle cx="170" cy="95" r="2"/><circle cx="185" cy="70" r="2"/><circle cx="140" cy="110" r="2"/></g>
+        <line x1="185" y1="70" x2="232" y2="48" stroke="#f1f4fa" stroke-width=".8"/><text x="236" y="46" fill="#f1f4fa" font-size="10">Arc, 4.3× up</text>
+        <text x="160" y="160" text-anchor="middle" fill="#ef7b6c" font-family="Fraunces" font-size="26">5,110</text>
+        <text x="160" y="178" text-anchor="middle" fill="#a3b1d6" font-size="10">genes out of place</text>
+        <rect x="96" y="192" width="128" height="18" rx="9" fill="none" stroke="rgb(136 162 255/.4)"/><text x="160" y="204" text-anchor="middle" fill="#88a2ff" font-size="9">What does that mean?</text>
+      </svg>
+      <figcaption class="small muted">Chapters: a big number, a label pinned on the sky, details on request</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 320 220" aria-label="Teams sketch">
+        <g stroke="#f1f4fa" stroke-width=".8" fill="none" opacity=".7"><path d="M90 70 L130 90 L160 70 L200 100 L240 80"/><path d="M130 90 L120 130"/></g>
+        <g fill="#f1f4fa"><circle cx="90" cy="70" r="2.4"/><circle cx="130" cy="90" r="2.4"/><circle cx="160" cy="70" r="2.4"/><circle cx="200" cy="100" r="2.4"/><circle cx="240" cy="80" r="2.4"/><circle cx="120" cy="130" r="2.4"/></g>
+        <text x="245" y="70" fill="#ef7b6c" font-size="10">Protein repair crew</text>
+        <g font-size="9"><rect x="40" y="178" width="70" height="20" rx="10" fill="#2b438d"/><text x="75" y="191" text-anchor="middle" fill="#f1f4fa">Repair</text><rect x="118" y="178" width="60" height="20" rx="10" fill="none" stroke="rgb(136 162 255/.4)"/><text x="148" y="191" text-anchor="middle" fill="#a3b1d6">Stress</text><rect x="186" y="178" width="84" height="20" rx="10" fill="none" stroke="rgb(136 162 255/.4)"/><text x="228" y="191" text-anchor="middle" fill="#a3b1d6">Cholesterol</text></g>
+      </svg>
+      <figcaption class="small muted">Teams: the name sits on the constellation, choices in one centred row</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>3. Show it instead of writing it</h2>
+  <div class="tech">
+    <div><h3>Labels on the data</h3><p class="muted small">Name a gene where it sits on the sky instead of in a paragraph</p></div>
+    <div><h3>One big number</h3><p class="muted small">A rolling count says “5,110” faster than a sentence</p></div>
+    <div><h3>Before and after</h3><p class="muted small">One toggle or slider compares awake against slept on the same view</p></div>
+    <div><h3>Ask, then answer</h3><p class="muted small">“What does that mean?” opens one short line, only for those who want it</p></div>
+    <div><h3>Scrub the night</h3><p class="muted small">Scrolling moves the clock, so time is felt, not read</p></div>
+    <div><h3>Glyphs over words</h3><p class="muted small">Small icons for awake, asleep and mouse replace repeated labels</p></div>
+  </div>
+</section>
+
+<section class="two">
+  <div>
+    <h2>Do</h2>
+    <ul class="list">
+      <li><span class="mark" style="color:var(--mint)">✓</span><span><b>Pin one visual and change it in steps</b>, one insight per step. <a href="https://flourish.studio/blog/scrollytelling-examples/">Flourish</a></span></li>
+      <li><span class="mark" style="color:var(--mint)">✓</span><span><b>Offer steps as well as scrolling</b> so people can click through. <a href="https://medium.com/@zanarmstrong/why-choose-scrollytelling-steppers-155a59dd97fe">Zan Armstrong</a></span></li>
+      <li><span class="mark" style="color:var(--mint)">✓</span><span><b>Annotate the chart directly</b> and grab attention with data. <a href="https://flourish.studio/blog/how-interactive-data-visualization-holds-attention/">Flourish checklist</a></span></li>
+      <li><span class="mark" style="color:var(--mint)">✓</span><span><b>One strong metaphor</b> that carries the whole piece. <a href="https://www.maglr.com/blog/best-scrollytelling-examples">Maglr examples</a></span></li>
+      <li><span class="mark" style="color:var(--mint)">✓</span><span><b>Smooth the wheel, keep touch native</b>, and switch off for reduced motion. <a href="https://dev.to/codebucks/a-developers-guide-to-smooth-scrolling-and-parallax-in-nextjs-using-lenis-and-gsap-1j0">Lenis + GSAP guide</a></span></li>
+    </ul>
+  </div>
+  <div>
+    <h2>Don’t</h2>
+    <ul class="list">
+      <li><span class="mark" style="color:#ef7b6c">✕</span><span><b>Change scroll speed or direction</b> (scroll-jacking). <a href="https://www.nngroup.com/articles/scrolljacking-101/">Nielsen Norman Group</a></span></li>
+      <li><span class="mark" style="color:#ef7b6c">✕</span><span><b>Stack many parallax layers</b>; some readers get motion sick. <a href="https://arxiv.org/pdf/2205.09858.pdf">arXiv study</a></span></li>
+      <li><span class="mark" style="color:#ef7b6c">✕</span><span><b>Split the screen</b> so the eye jumps between text and chart</span></li>
+      <li><span class="mark" style="color:#ef7b6c">✕</span><span><b>Walls of text</b> next to the visual. <a href="https://nightingaledvs.com/the-past-present-and-future-of-scrollytelling/">Nightingale on scrollytelling</a></span></li>
+      <li><span class="mark" style="color:#ef7b6c">✕</span><span><b>Harsh warning colours</b> that read as an alarm</span></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>4. Motion stack</h2>
+  <table>
+    <tr><th>Tool</th><th>Role</th><th>Notes</th></tr>
+    <tr><td>Lenis</td><td>Smooth wheel scrolling</td><td>Desktop only; touch stays native; off for reduced motion</td></tr>
+    <tr><td>GSAP + ScrollTrigger</td><td>Pin the sky, scrub the night with scroll, choreograph each step</td><td><a href="https://webflow.com/blog/gsap-becomes-free">Free for commercial use since 2025</a>, including SplitText</td></tr>
+    <tr><td>GSAP SplitText</td><td>Titles reveal by line, once</td><td>Replaces the current decoding effect for headings</td></tr>
+    <tr><td>anime.js</td><td>Overlaps with GSAP</td><td>Recommend skipping it so the site loads one animation engine, not two</td></tr>
+    <tr><td>Charts</td><td>Keep the custom Canvas sky</td><td>visx, nivo and Observable Plot draw SVG well, but 16,000 animated points need Canvas</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>5. References</h2>
+  <ul class="list">
+    <li><span>·</span><span>Storytelling sites: <a href="https://www.awwwards.com/sites/bright-biotech">Bright Biotech</a>, <a href="https://www.awwwards.com/inspiration/scrollytelling-vizcom">Vizcom scrollytelling</a>, <a href="https://www.awwwards.com/inspiration/digital-storytelling-jazmin-wong">digital storytelling (GSAP)</a>, <a href="https://www.gsap.com/showcase/">GSAP showcase</a>, <a href="https://tympanus.net/codrops/2026/07/15/the-architecture-behind-trionn-coordinating-gsap-three-js-lenis-and-web-audio/">Codrops on GSAP + Lenis</a></span></li>
+    <li><span>·</span><span>Parallax: <a href="https://www.creativebloq.com/web-design/parallax-scrolling-1131762">Creative Bloq roundup</a> (The Boat, Every Last Drop, Firewatch), <a href="https://www.framer.com/blog/parallax-scrolling-examples/">Framer examples</a></span></li>
+    <li><span>·</span><span>Data stories: <a href="https://charliejhadley.github.io/you-should-have-a-fave-data-story">A Day in the Life of Americans (pick)</a>, <a href="https://shorthand.com/the-craft/scrollytelling-examples/">Shorthand examples</a>, <a href="https://informationisbeautifulawards.com/showcase/7295-sleep-across-the-lifespan">Sleep Across the Lifespan</a></span></li>
+    <li><span>·</span><span>Dark data UI collections: <a href="https://dribbble.com/ogc/collections/7790069-Data-Vis">Dribbble Data Vis</a>, <a href="https://dribbble.com/shots/20724814-Design-of-Dark-Mode-User-Interface-for-the-Charts-Widgets">dark chart widgets</a></span></li>
+    <li><span>·</span><span>Community views on scroll effects: <a href="https://redskystudios.co.uk/news/scroll-jacking-annoying-when-abused-delightful-when-done-right">Red Sky Studios</a>, <a href="https://webdesignerdepot.com/how-scrolljacking-breaks-ux-fundamentals/">Webdesigner Depot</a>. Pinterest and Reddit threads did not surface through search, so these stand in for them</span></li>
+  </ul>
+</section>
+</main>
+
+<script>
+const OPTIONS = [
+  { name: "Soft coral", night: "#f08a7e", day: "#c4513f" },
+  { name: "Calm coral red", night: "#ef7b6c", day: "#bb3f2e" },
+  { name: "Dusty salmon", night: "#e8968a", day: "#b5554a" },
+];
+const lum = (hex) => { const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return ((x + 0.05) / (y + 0.05)).toFixed(1); };
+const rand = (s) => { const x = Math.sin(s * 12.9898) * 43758.5453; return x - Math.floor(x); };
+const box = document.getElementById("palettes");
+OPTIONS.forEach((o, k) => {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `<h3>${o.name}</h3><canvas width="600" height="340"></canvas>
+    <div style="display:flex;gap:14px;flex-wrap:wrap"><span class="chip"><i style="background:${o.night}"></i>still out of place</span><span class="chip"><i style="background:#88a2ff"></i>settled back</span><span class="chip"><i style="background:#5eead4"></i>new after sleep</span></div>
+    <button class="btn" style="background:${o.night}">Hold to stay awake</button>
+    <p class="small muted">Night ${o.night}, contrast ${ratio(o.night, "#0f162e")}:1 on the canvas. Day ${o.day}, contrast ${ratio(o.day, "#f7f9fc")}:1 on white</p>
+    <span class="pick">Option ${"ABC"[k]}</span>`;
+  box.appendChild(card);
+  const ctx = card.querySelector("canvas").getContext("2d");
+  for (let i = 0; i < 2000; i++) {
+    const x = rand(i + 1) * 600, u = 2 * rand(i + 7) - 1, y = 170 + 150 * Math.sign(u) * Math.abs(u) ** 1.7 + (x - 300) * 0.1;
+    const t = rand(i + 13);
+    ctx.globalAlpha = 0.25 + 0.6 * rand(i + 19) ** 2;
+    ctx.fillStyle = t < 0.13 ? o.night : t < 0.2 ? "#88a2ff" : t < 0.23 ? "#5eead4" : "#a3b1d6";
+    if (t < 0.23) ctx.globalAlpha = 0.95;
+    ctx.beginPath(); ctx.arc(x, y, 0.8 + rand(i + 29) ** 5 * 2.4, 0, Math.PI * 2); ctx.fill();
+  }
+});
+</script>
+</body>
+</html>

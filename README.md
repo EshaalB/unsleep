@@ -53,20 +53,25 @@ The pathway results reproduce the published study (Popescu et al., *Physiol Geno
 
 ## What's in the app
 
-- **The night**: an animated volcano plot. All 16k genes start at rest, spread out over 5 h of sleep deprivation, and the rescued ones fall back during 2 h of recovery sleep. Fate colours only appear once recovery starts.
-- **Plain / Scientist toggle**: every sentence has two versions, one for anyone and one for bioinformaticians.
-- **Explorer**: search any mouse *or human* gene symbol (via orthologs). It's linked to a Canvas volcano plot (16k points) and a gene card with a time course, per-sample expression and the human ortholog.
-- **Clustered heatmap**: log2 fold changes, with UPGMA clustering and a dendrogram computed in the browser.
-- **Threshold lab**: change the FDR and fold-change cutoffs and all 16k genes are re-classified live.
-- **Pathways vs paper**: our enrichment results next to the published findings.
-- **Night / Day themes** built from one set of colour tokens, using colour-blind-safe viridis-based fate colours.
+**Home: "A night in the brain"**, a scrolling story on a night sky where every star is one of the 16,624 genes:
+1. **Stay up:** hold the button and the hours tick by. Stars move by their measured fold change and turn amber while the change is statistically reliable.
+2. **One gene:** a dimmer-switch slider explains gene expression using *Arc*.
+3. **A fair test:** why every comparison uses controls sampled at the same clock time.
+4. **One lost night and catch-up sleep:** 5,110 genes move; a slider gives the mouse 2 h of sleep, and 1,866 settle back.
+5. **Teams:** five pathway groups from the enrichment analysis are drawn as constellations. Members are the exact genes g:Profiler reports.
+6. **The chart:** the sky reshapes into the real volcano plot, with its axes explained.
+7. **Meaning, then lookup:** honest takeaways, then search any mouse or human gene to see its timeline and every mouse's value.
+
+**How it works**: the experiment, method, findings with statistics, the check against the published paper, every comparison, a clustered heatmap, live threshold sliders, reproducibility details and limits.
+
+Animated counters, the decoding text and the search list are adapted from [React Bits](https://reactbits.dev) by David Haz (MIT + Commons Clause, see `web/src/components/rb/REACT-BITS-LICENSE.md`).
 
 ## Stack
 
 | Layer | Tools |
 |---|---|
 | Analysis | Python 3.13, PyDESeq2 0.7, pandas, g:Profiler API (GO / KEGG / Reactome, orthologs) |
-| Web | Next.js 16 (App Router, statically prerendered), React 19, TypeScript, Tailwind CSS 4, d3-scale, Canvas 2D |
+| Web | Next.js 16 (App Router, statically prerendered), React 19, TypeScript, Tailwind CSS 4, GSAP + ScrollTrigger, Lenis, Motion, d3-scale, Canvas 2D |
 | Data contract | Static JSON: `genes.json` (≈ 0.9 MB gzipped, column-oriented) plus 64 per-gene shards loaded on demand. There is no backend. |
 
 ## Reproducibility

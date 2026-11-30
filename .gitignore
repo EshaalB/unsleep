@@ -17,3 +17,6 @@ web/next-env.d.ts
 
 # local tooling
 .claude/
+
+# generated slide export
+Unsleep-slides.pdf
