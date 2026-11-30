@@ -51,7 +51,7 @@
     const notes = doc.querySelector(".notes-panel");
     notes.className = "notes-panel";
     notes.textContent = "";
-    doc.dataset.theme = "night";
+    doc.dataset.theme = "day";
     const lead = Array.from(document.childNodes).filter(function (n) { return n.nodeType === 8; })
       .map(function (n) { return "<!--" + n.data + "-->\n"; }).join("");
     return lead + "<!doctype html>\n" + doc.outerHTML + "\n";

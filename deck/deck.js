@@ -2,7 +2,7 @@
 // Right arrow, Space or a click on the right moves forward; left arrow or a left click goes back.
 // F toggles full screen, N shows the speaker notes, T switches between night and day.
 // The slide number stays in the address bar, so a reload keeps your place.
-// Every slide gets the same footer; window.deck lets the editor add, remove and re-number slides.
+// Every slide shows only its number; window.deck lets the editor add, remove and re-number slides.
 (function () {
   const stage = document.querySelector(".stage");
   let slides = [];
@@ -17,13 +17,7 @@
       if (old) old.remove();
       const foot = document.createElement("div");
       foot.className = "foot";
-      foot.innerHTML =
-        '<span class="brand"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true">' +
-        '<path d="M14.5 3.2a7.6 7.6 0 1 0 5.6 12.6A6.2 6.2 0 0 1 14.5 3.2Z" fill="var(--accent)"/>' +
-        '<path d="M1 19.5h22" stroke="var(--support)" stroke-width="1.5" stroke-linecap="round"/></svg>Unsleep</span>' +
-        "<span></span>";
-      foot.lastChild.textContent = (s.dataset.section || "") + "      " + (i + 1) + " / " + slides.length;
-      foot.lastChild.style.whiteSpace = "pre";
+      foot.textContent = (i + 1) + " / " + slides.length;
       s.appendChild(foot);
     });
   }

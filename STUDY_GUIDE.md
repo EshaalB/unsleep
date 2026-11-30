@@ -89,11 +89,11 @@ Each gene is compared twice, each time with its own time-matched controls:
 ## 5. How to read each picture
 
 **The viewer (the home page).** Everything is on one screen:
-- **Five figures across the top:** genes measured (16,624), changed after 5 h awake (5,110), back to baseline after 2 h of sleep (36.8%), still changed after 2 h (2,187), changed only by sleep (685).
-- **The gene field:** every gene is one point. Height is its fold change; it turns coral while the change is significant (FDR < 0.05). The **Volcano plot** switch moves the same points into the standard chart.
-- **The timeline:** drag or press play to go from 0 to 5 h awake, then 2 h of recovery sleep. The readout shows how many genes are significantly changed at that moment.
-- **The side panel:** click a fate (rescued, not sure yet, still disrupted, overshoot, changed only by sleep) or one of the five enriched pathways to highlight its genes in its own colour.
-- **Search:** type a mouse or human gene name to pin it and open its record below.
+- **The header:** one sentence with the main result: 5,110 of 16,624 genes changed after 5 h awake; after 2 h of recovery sleep, 36.8% were back to baseline and 2,187 were still changed.
+- **The gene field:** every gene is one point. Height is its fold change; it turns coral while the change is significant (FDR < 0.05). The **Volcano plot** button moves the same points into the standard chart.
+- **The timeline:** the coral part is the 5 hours kept awake (0 h to 5 h); the grey part is recovery sleep (+1 h, +2 h). Drag it or press play; the readout shows the moment and how many genes are changed then.
+- **The side panel:** click a fate (rescued, not sure yet, still disrupted, overshoot, changed only by sleep) or one of the five enriched pathways to highlight its genes.
+- **The gene record:** search a mouse or human gene name. Its card shows tags for the human gene and its fates, a table of every time point (how much higher or lower than mice that slept, and whether that is reliable), and one dot per mouse.
 
 **The volcano plot**
 - Each dot is a gene.
@@ -102,11 +102,9 @@ Each gene is compared twice, each time with its own time-matched controls:
 - Below the dashed line could be chance; above it is a reliable change.
 - At rest, every gene sits on the bottom line ("normal").
 
-**The gene timeline:** one gene's change at each time point against the "normal" line. The solid line is lab A, the dashed line is lab B. Filled dots are reliable changes; hollow dots could be chance.
+**Each dot is one mouse:** the actual activity of the gene in each animal. Hollow dots are mice that slept, coral dots were kept awake, dark grey dots were kept awake then allowed to sleep. If the coral dots sit clearly above the hollow ones, the gene was turned up by sleep loss.
 
-**Each dot is one mouse:** the actual activity of the gene in each animal. Hollow dots are mice that slept, coral dots were kept awake, blue dots were kept awake then allowed to sleep. If the coral dots sit clearly above the hollow ones, the gene was turned up by sleep loss.
-
-**The heatmap** (How it works page): rows are genes, columns are moments, coral is up and blue is down. The tree on the left groups genes that behave alike (hierarchical clustering, the same family of methods as building phylogenetic trees).
+**The heatmap** (How it works page): rows are genes, columns are moments, coral is up and dark grey is down. The tree on the left groups genes that behave alike (hierarchical clustering, the same family of methods as building phylogenetic trees).
 
 ---
 
@@ -177,7 +175,7 @@ All of these improve on the proposal; none of them abandon it. The research ques
 
 **Showing the site live**
 1. In the `web` folder run `npm run dev`, then open http://localhost:3000 and let it load once.
-2. Point at the five figures, then press play on the timeline and let it run to 7 h.
+2. Read the header sentence, then press play on the timeline and let it run to +2 h of sleep.
 3. Click **Still disrupted**, then switch to **Volcano plot**: the coral genes sit above the dashed line.
 4. Click **ER protein folding** to show a pathway, then search **Homer1** and scroll to its record.
 
