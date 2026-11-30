@@ -106,3 +106,10 @@ em { font-style: italic; }
   .notes-panel, .hint { display: none !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+.table .r { white-space: nowrap; text-align: right; padding-right: 0; padding-left: 32px; }
+.c { text-align: center; }
+.cap { margin-top: 20px; }
+code { font-family: ui-monospace, Consolas, monospace; color: var(--support); }
+.refs { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.refs li { font-size: 48px; line-height: 1.25; padding-left: 40px; text-indent: -40px; }
+.nw th, .nw td:first-child { white-space: nowrap; }

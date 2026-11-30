@@ -8,7 +8,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unsleep: what sleep repairs in the brain</title>
+<title>Unsleep: what recovery sleep restores in the mouse cortex</title>
 <link rel="stylesheet" href="deck.css">
 </head>
 <body>
@@ -18,275 +18,268 @@
 <section class="slide" data-section="Introduction" style="justify-content:center;gap:40px">
   <svg width="120" height="120" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.2a7.6 7.6 0 1 0 5.6 12.6A6.2 6.2 0 0 1 14.5 3.2Z" fill="var(--accent)"/><path d="M1 19.5h22" stroke="var(--support)" stroke-width="1.5" stroke-linecap="round"/></svg>
   <h1>Unsleep</h1>
-  <p class="lead">What sleep repairs in the brain, and what it does not</p>
-  <p class="muted">Eshaal Rehmatullah, 23L-0648 &nbsp;&nbsp; Bioinformatics final project</p>
-  <aside class="notes">0:00. Introduce yourself. One line: this project asks whether catching up on sleep undoes the gene changes caused by staying awake.</aside>
-</section>
-
-<section class="slide" data-section="Introduction">
-  <h2>What this talk covers</h2>
-  <ul class="bullets">
-    <li>Background and data</li>
-    <li>Methods and reproducibility</li>
-    <li>Analysis and interpretation</li>
-    <li>Visuals and delivery: a live demo</li>
-    <li>Questions</li>
-  </ul>
-  <aside class="notes">0:15. Keep this quick. The talk follows the five parts of the grading rubric.</aside>
+  <p class="lead">Which gene changes from sleep loss does recovery sleep reverse in the mouse cortex?</p>
+  <p class="muted">Eshaal Rehmatullah, 23L-0648 &nbsp;&nbsp; Bioinformatics final project &nbsp;&nbsp; re-analysis of GEO GSE237419</p>
+  <aside class="notes">0:00. Name and roll number. One sentence: I re-analysed a public mouse RNA-seq dataset to see which sleep-loss gene changes go back to baseline after recovery sleep, and built a site to explore the result.</aside>
 </section>
 
 <section class="slide divider" data-section="Background and Data">
   <h2>Background and Data</h2><div class="rule"></div>
-  <p class="lead muted">What is known, what is not, and the data used</p>
-  <aside class="notes">0:25. Section 1 of 5.</aside>
+  <aside class="notes">0:20. Section 1 of 5.</aside>
 </section>
 
 <section class="slide" data-section="Background and Data">
-  <h2>Sleep loss changes the brain’s genes</h2>
-  <ul class="bullets">
-    <li>Being awake and asleep switch on different genes (Cirelli, 2004)</li>
-    <li>Sleep loss stresses the cell’s protein-folding system (Naidoo, 2005)</li>
-    <li>Homer1 is the classic marker of lost sleep (Maret, 2007)</li>
-  </ul>
-  <p class="muted">Genes are like dimmer switches: how “bright” each one is shows how hard the cell is using it</p>
-  <aside class="notes">0:30. Explain gene expression with the dimmer-switch idea. RNA-seq counts how many copies of each gene's message a cell makes. Three classic findings show sleep loss changes these switches.</aside>
+  <h2>Prior work</h2>
+  <table class="table">
+    <tr><th>Study</th><th>Finding</th></tr>
+    <tr><td>Cirelli 2004</td><td>Sleep and waking express different gene sets in cortex</td></tr>
+    <tr><td>Naidoo 2005</td><td>Sleep loss triggers the unfolded protein response</td></tr>
+    <tr><td>Maret 2007</td><td><i>Homer1a</i> tracks sleep need</td></tr>
+    <tr><td>Ford 2024</td><td>Mostly excitatory neurons; transcription broadly repressed</td></tr>
+    <tr><td>Popescu 2025</td><td>First design with recovery sleep: most changes resolve in 2 h</td></tr>
+  </table>
+  <aside class="notes">0:25. Twenty years of work describe what sleep loss does. Only the 2025 paper measured what happens after the animal sleeps again, and its results are only in supplementary tables.</aside>
 </section>
 
 <section class="slide" data-section="Background and Data">
-  <h2>The open question</h2>
-  <p class="lead">When you catch up on sleep, which changes go back to normal, and which stay?</p>
-  <ul class="bullets small">
-    <li>Only studied with recovery sleep in 2025 (Popescu et al.)</li>
-    <li>Results exist only as static tables: no way to look up one gene</li>
-  </ul>
-  <aside class="notes">0:55. This is the problem statement. The gap is twofold: the recovery question is new, and the answers are hard to explore.</aside>
+  <h2>Gap and research questions</h2>
+  <p class="muted">Recovery has one published analysis, and no way to look up a single gene</p>
+  <table class="table">
+    <tr><td class="accent">RQ1</td><td>How many genes change with sleep loss, and does an independent lab agree?</td></tr>
+    <tr><td class="accent">RQ2</td><td>What share does recovery sleep reverse, and what predicts it?</td></tr>
+    <tr><td class="accent">RQ3</td><td>What do the persistent genes do, and does this match Popescu 2025?</td></tr>
+  </table>
+  <aside class="notes">0:55. These three questions organise the analysis section; each gets one or two slides.</aside>
 </section>
 
 <section class="slide" data-section="Background and Data">
-  <h2>Three research questions</h2>
-  <ul class="bullets">
-    <li>How much does sleep loss change, and does a second lab agree?</li>
-    <li>Which changes does catch-up sleep undo, and what predicts it?</li>
-    <li>What do the unfixed genes do, and do we match the published paper?</li>
-  </ul>
-  <aside class="notes">1:15. Each question gets a numbered answer in the analysis section.</aside>
+  <h2>GSE237419: 42 cortex samples, two experiments</h2>
+  <table class="table tight">
+    <tr><th>Experiment A, prefrontal cortex</th><th>time-matched control</th><th>treated</th></tr>
+    <tr><td>5 h sleep deprivation</td><td><span class="mice"><i></i><i></i><i></i><i></i><i></i></span></td><td><span class="mice awake"><i></i><i></i><i></i><i></i><i></i></span></td></tr>
+    <tr><td>5 h deprivation + 2 h recovery</td><td><span class="mice"><i></i><i></i><i></i><i></i><i></i></span></td><td><span class="mice sleep"><i></i><i></i><i></i><i></i><i></i></span></td></tr>
+    <tr><th style="padding-top:28px">Experiment B, cortex</th><th></th><th></th></tr>
+    <tr><td>3 h sleep deprivation</td><td><span class="mice"><i></i><i></i><i></i></span></td><td><span class="mice awake"><i></i><i></i><i></i></span></td></tr>
+    <tr><td>6 h sleep deprivation</td><td><span class="mice"><i></i><i></i><i></i><i></i><i></i></span></td><td><span class="mice awake"><i></i><i></i><i></i></span></td></tr>
+    <tr><td>6 h deprivation + 6 h recovery</td><td><span class="mice"><i></i><i></i><i></i><i></i><i></i></span></td><td><span class="mice sleep"><i></i><i></i><i></i></span></td></tr>
+  </table>
+  <aside class="notes">1:15. One dot per mouse, adult males, Salmon gene counts. Time-matched controls matter because many cortical genes cycle over 24 hours; without them, time of day would look like a sleep effect. The two experiments were sequenced separately, which shapes the model on the methods slides.</aside>
 </section>
 
 <section class="slide" data-section="Background and Data">
-  <h2>The data: 42 brain samples, two labs</h2>
-  <div class="row">
-    <table class="table tight grow">
-      <tr><th>Lab A, front of the brain</th><th>slept</th><th>treated</th></tr>
-      <tr><td>5 h awake</td><td><span class="mice"><i></i><i></i><i></i><i></i><i></i></span></td><td><span class="mice awake"><i></i><i></i><i></i><i></i><i></i></span></td></tr>
-      <tr><td>5 h awake, 2 h sleep</td><td><span class="mice"><i></i><i></i><i></i><i></i><i></i></span></td><td><span class="mice sleep"><i></i><i></i><i></i><i></i><i></i></span></td></tr>
-      <tr><th style="padding-top:28px">Lab B, wider cortex</th><th></th><th></th></tr>
-      <tr><td>3 h awake</td><td><span class="mice"><i></i><i></i><i></i></span></td><td><span class="mice awake"><i></i><i></i><i></i></span></td></tr>
-      <tr><td>6 h awake</td><td><span class="mice"><i></i><i></i><i></i><i></i><i></i></span></td><td><span class="mice awake"><i></i><i></i><i></i></span></td></tr>
-      <tr><td>6 h awake, 6 h sleep</td><td><span class="mice"><i></i><i></i><i></i><i></i><i></i></span></td><td><span class="mice sleep"><i></i><i></i><i></i></span></td></tr>
-    </table>
+  <h2>GSE211088 was dropped as a validation set</h2>
+  <div class="big center">
+    <div><b>0.9999</b><span class="label">correlation with our 5 h samples</span></div>
+    <div class="grow"><p>Same animals, re-deposited. It cannot act as independent evidence, so experiment B is used to replicate instead</p></div>
   </div>
-  <p class="muted">From NCBI GEO (GSE237419). Controls sampled at the same time of day</p>
-  <aside class="notes">1:30. Data is public, from the GEO database (course week 3). Each dot is one sample. Key design point: controls are sampled at the same clock time, because many genes follow a 24-hour rhythm.</aside>
-</section>
-
-<section class="slide" data-section="Background and Data">
-  <h2>A dataset I checked and set aside</h2>
-  <ul class="bullets">
-    <li>The plan used GSE211088 as a second, independent dataset</li>
-    <li>Its samples match our 5 h groups almost perfectly: r = 0.9999</li>
-    <li>Same mice, so it cannot confirm anything. Lab B is used instead</li>
-  </ul>
-  <aside class="notes">2:00. Say this as a strength: checking the data before trusting it. The pipeline prints this correlation on every run.</aside>
+  <aside class="notes">1:45. The proposal named this dataset for validation. Before using it I correlated its counts with GSE237419: r = 0.9999 means the same libraries. The pipeline prints this check on every run.</aside>
 </section>
 
 <section class="slide divider" data-section="Methods and Reproducibility">
   <h2>Methods and Reproducibility</h2><div class="rule"></div>
-  <p class="lead muted">From raw counts to a sorted list of genes</p>
-  <aside class="notes">2:15. Section 2 of 5.</aside>
+  <aside class="notes">2:00. Section 2 of 5.</aside>
 </section>
 
 <section class="slide" data-section="Methods and Reproducibility">
-  <h2>The pipeline</h2>
+  <h2>Pipeline</h2>
   <div class="flow">
-    <div>Download from GEO</div><div>Drop low-count genes</div><div class="hl">DESeq2, one model per lab</div><div class="hl">Sort into fates</div><div>Pathway check</div><div>Website</div>
+    <div>GEO counts<br><span class="muted">GSE237419</span></div><div>Filter<br><span class="muted">≥10 reads in ≥3 samples</span></div><div class="hl">PyDESeq2<br><span class="muted">~group, per experiment</span></div><div class="hl">Classify<br><span class="muted">FDR &lt; 0.05</span></div><div>g:Profiler<br><span class="muted">GO, KEGG, Reactome</span></div><div>Export<br><span class="muted">JSON for the site</span></div>
   </div>
-  <ul class="bullets small">
-    <li>Python, PyDESeq2 and g:Profiler; results saved as small files for the site</li>
-  </ul>
-  <aside class="notes">2:20. Walk left to right. Filtering: at least 10 reads in 3 samples. DESeq2 normalises for sequencing depth and tests every gene. Coral boxes are the core statistics.</aside>
+  <p class="muted">Five Wald contrasts, each treated group against its own time-matched control</p>
+  <aside class="notes">2:05. Left to right. Filtering removes genes too sparse to test. DESeq2 normalises for library size, estimates dispersion per gene, and tests every gene with a Wald test. Benjamini-Hochberg adjusted p below 0.05 is "changed".</aside>
 </section>
 
 <section class="slide" data-section="Methods and Reproducibility">
-  <h2>Why these choices</h2>
-  <ul class="bullets">
-    <li>DESeq2: counts are not bell-shaped and groups are small</li>
-    <li>One model per lab: the labs were sequenced separately</li>
-    <li>False discovery rate under 5%: 16,000 tests at once</li>
-    <li>No size cutoff: it would drop 5,110 changed genes to 250</li>
-  </ul>
-  <aside class="notes">2:50. Each method has a reason. Testing 16,000 genes at p &lt; 0.05 gives about 800 false hits by chance, so Benjamini-Hochberg FDR is used. The original plan had a 2-fold cutoff; the typical change is only about 1.2-fold, so that would discard most of the signal.</aside>
+  <h2>Each setting and why</h2>
+  <table class="table tight">
+    <tr><th>Setting</th><th>Reason</th></tr>
+    <tr><td>Negative binomial model</td><td>Overdispersed counts, 3–5 mice per group</td></tr>
+    <tr><td>One model per experiment</td><td>Different tissue and sequencing runs</td></tr>
+    <tr><td>Benjamini–Hochberg 5%</td><td>16,000 tests; p &lt; 0.05 gives ~800 false hits</td></tr>
+    <tr><td>No fold-change cutoff</td><td>2× keeps only 250 of 5,110 genes</td></tr>
+  </table>
+  <aside class="notes">2:35. The proposal had a 2-fold cutoff. The median change is about 1.2-fold, so that cutoff would throw away 95% of the signal. The site lets you add a cutoff live to see this.</aside>
 </section>
 
 <section class="slide" data-section="Methods and Reproducibility">
-  <h2>How each gene gets its fate</h2>
-  <div class="row" style="gap:32px;justify-content:center"><div class="node" style="width:820px">Changed by sleep loss?</div></div>
-  <div class="row" style="gap:32px"><div class="node grow">Yes: back to normal after sleep?</div><div class="node grow">No: changed after sleep?</div></div>
-  <div class="tree">
-    <div class="node" style="border-color:var(--rescued)">Rescued<br><span class="accent" style="color:var(--rescued)">1,866</span></div>
-    <div class="node" style="border-color:var(--persistent)">Still off<br><span class="accent">2,187</span></div>
-    <div class="node" style="border-color:var(--recovery)">New after sleep<br><span style="color:var(--recovery)">685</span></div>
-    <div class="node">Unaffected<br><span class="muted">9,882</span></div>
-  </div>
-  <aside class="notes">3:20. Two yes/no questions per gene, each against its own time-matched control. Rescued also needs the change to at least halve. 1,018 genes are "not sure yet": no longer significant, but only partly back. Not significant is not proof of normal.</aside>
+  <h2>Five gene fates, experiment A</h2>
+  <table class="table tight nw">
+    <tr><th>Fate</th><th>5 h awake</th><th>After 2 h recovery</th><th class="r">Genes</th></tr>
+    <tr><td><span class="dot" style="background:var(--rescued)"></span>Rescued</td><td>changed</td><td>not significant and |log2FC| halved</td><td class="r">1,866</td></tr>
+    <tr><td><span class="dot" style="background:var(--unclear)"></span>Unclear</td><td>changed</td><td>not significant, not halved</td><td class="r">1,018</td></tr>
+    <tr><td><span class="dot" style="background:var(--persistent)"></span>Persistent</td><td>changed</td><td>still changed, same direction</td><td class="r">2,187</td></tr>
+    <tr><td><span class="dot" style="background:var(--ink)"></span>Overshoot</td><td>changed</td><td>changed, opposite direction</td><td class="r">5</td></tr>
+    <tr><td><span class="dot" style="background:var(--recovery)"></span>Recovery-only</td><td>not changed</td><td>changed</td><td class="r">685</td></tr>
+  </table>
+  <aside class="notes">3:00. The halving rule exists because "not significant" is not proof of baseline: a gene can lose significance from noise while still sitting far from normal. Those go to Unclear instead of Rescued. 9,882 genes are unaffected in both.</aside>
 </section>
 
 <section class="slide" data-section="Methods and Reproducibility">
-  <h2>Anyone can rerun it</h2>
-  <ul class="bullets">
-    <li>One command downloads the raw data and redoes every step</li>
-    <li>Package versions, input checksum and settings are recorded</li>
-    <li>A full rerun from scratch gave a byte-identical gene table</li>
-    <li>The browser uses the same sorting rules as the Python code</li>
-  </ul>
-  <aside class="notes">3:50. Point to the GitHub repository. The run manifest records the g:Profiler release and every parameter.</aside>
+  <h2>Reproducibility</h2>
+  <table class="table">
+    <tr><td>Entry point</td><td><code>python run_pipeline.py</code> downloads and reruns everything</td></tr>
+    <tr><td>Recorded</td><td>input MD5, every threshold, pydeseq2 0.7.0, scipy 1.18.1</td></tr>
+    <tr><td>Enrichment</td><td>g:Profiler release e114_eg62_p19 pinned in the manifest</td></tr>
+    <tr><td>Check</td><td>a clean rerun gave a byte-identical gene table</td></tr>
+    <tr><td>Site</td><td>same fate rule in Python and TypeScript; counts match</td></tr>
+  </table>
+  <aside class="notes">3:30. The run manifest is in pipeline/results. Anyone with Python can reproduce every number on these slides from the raw GEO file.</aside>
 </section>
 
 <section class="slide divider" data-section="Analysis and Interpretation">
   <h2>Analysis and Interpretation</h2><div class="rule"></div>
-  <p class="lead muted">One answer per research question</p>
-  <aside class="notes">4:10. Section 3 of 5, the largest part of the grade. Spend about three minutes here.</aside>
+  <aside class="notes">3:50. Section 3 of 5, the largest part. About three and a half minutes.</aside>
 </section>
 
 <section class="slide" data-section="Analysis and Interpretation">
-  <h2>About a third of genes change, more the longer you stay awake</h2>
-  <div style="display:flex;flex-direction:column;gap:40px;margin-top:24px">
-    <div class="hbar"><span class="label">3 h awake</span><div class="track"><div class="fill" style="width:52.3%"></div></div><b>17%</b></div>
-    <div class="hbar"><span class="label">5 h awake</span><div class="track"><div class="fill" style="width:96.9%"></div></div><b>31.5%</b></div>
-    <div class="hbar"><span class="label">6 h awake</span><div class="track"><div class="fill" style="width:100%"></div></div><b>32.5%</b></div>
+  <h2>RQ1. Changed genes per contrast</h2>
+  <table class="table tight">
+    <tr><th>Contrast</th><th class="r">Tested</th><th class="r">FDR &lt; 0.05</th><th class="r">Up</th><th class="r">Down</th><th class="r">≥ 2×</th></tr>
+    <tr><td>3 h awake, B</td><td class="r">15,266</td><td class="r accent">2,593</td><td class="r">1,507</td><td class="r">1,086</td><td class="r">132</td></tr>
+    <tr><td>5 h awake, A</td><td class="r">16,230</td><td class="r accent">5,110</td><td class="r">2,784</td><td class="r">2,326</td><td class="r">250</td></tr>
+    <tr><td>6 h awake, B</td><td class="r">16,044</td><td class="r accent">5,219</td><td class="r">2,825</td><td class="r">2,394</td><td class="r">253</td></tr>
+    <tr><td>+2 h recovery, A</td><td class="r">15,643</td><td class="r">2,877</td><td class="r">1,398</td><td class="r">1,479</td><td class="r">73</td></tr>
+    <tr><td>+6 h recovery, B</td><td class="r">15,063</td><td class="r">2,274</td><td class="r">1,298</td><td class="r">976</td><td class="r">39</td></tr>
+  </table>
+  <p class="muted">17% of tested genes at 3 h, 31.5% at 5 h, 32.5% at 6 h</p>
+  <aside class="notes">4:00. The count doubles between 3 and 5 hours, then levels off, the same shape as sleep pressure measured by EEG slow waves. Very few changes are large: about 5% are 2-fold or more. Recovery contrasts still show thousands of genes, which the next slides break down.</aside>
+</section>
+
+<section class="slide" data-section="Analysis and Interpretation">
+  <h2>RQ1. The two experiments agree</h2>
+  <div class="row center" style="align-items:center">
+    <table class="table tight" style="width:auto">
+      <tr><th></th><th class="r">B changed</th><th class="r">B not</th></tr>
+      <tr><td>A changed</td><td class="r accent">2,733</td><td class="r">2,346</td></tr>
+      <tr><td>A not</td><td class="r">2,481</td><td class="r">8,318</td></tr>
+    </table>
+    <div class="grow" style="display:flex;flex-direction:column;gap:28px">
+      <p>Odds ratio <b class="accent">3.91</b>, Fisher p = 3.9 × 10⁻³¹⁷</p>
+      <p><b class="accent">2,691</b> of the 2,733 shared genes (98.5%) move the same way</p>
+    </div>
   </div>
-  <p class="muted">Share of measured genes changed. It almost doubles from 3 to 5 hours, then levels off</p>
-  <aside class="notes">4:15. RQ1, part one. The shape matches sleep pressure measured in brain waves: it builds and then plateaus.</aside>
+  <aside class="notes">4:30. 5 h in prefrontal cortex versus 6 h in a separate cortex sample, sequenced separately. If the signal were noise, overlap would be near chance and direction would be a coin flip. It is neither.</aside>
 </section>
 
 <section class="slide" data-section="Analysis and Interpretation">
-  <h2>A second lab sees the same genes</h2>
-  <div class="big center">
-    <div><b>2,691</b><span class="label">genes changed in both labs</span></div>
-    <div><b>98.5%</b><span class="label">moved the same way</span></div>
-    <div><b>3.9×</b><span class="label">more overlap than chance</span></div>
-  </div>
-  <p class="muted">Fisher’s exact test, p = 3.9 × 10⁻³¹⁷</p>
-  <aside class="notes">4:40. RQ1, part two. Lab A at 5 hours and lab B at 6 hours were measured independently, yet they agree.</aside>
-</section>
-
-<section class="slide" data-section="Analysis and Interpretation">
-  <h2>Two hours of sleep fixes about a third</h2>
+  <h2>RQ2. Share of disrupted genes reversed</h2>
   <div style="display:flex;flex-direction:column;gap:28px">
-    <p>After 2 h of sleep, lab A</p>
+    <p>Experiment A, 2 h recovery <span class="muted">(n = 5,076)</span></p>
     <div class="stack"><i style="flex:36.8;background:var(--rescued)"></i><i style="flex:20.1;background:var(--unclear)"></i><i style="flex:43.1;background:var(--persistent)"></i></div>
-    <p style="margin-top:16px">After 6 h of sleep, lab B</p>
+    <p style="margin-top:16px">Experiment B, 6 h recovery <span class="muted">(n = 5,168)</span></p>
     <div class="stack"><i style="flex:57.1;background:var(--rescued)"></i><i style="flex:16.7;background:var(--unclear)"></i><i style="flex:23.7;background:var(--persistent)"></i><i style="flex:2.5;background:var(--ink)"></i></div>
   </div>
-  <div class="legend"><span><i style="background:var(--rescued)"></i>Rescued 37% then 57%</span><span><i style="background:var(--unclear)"></i>Not sure</span><span><i style="background:var(--persistent)"></i>Still off 43% then 24%</span></div>
-  <aside class="notes">5:05. RQ2. Of the disrupted genes, 37% are rescued after 2 hours. After 6 hours it is 57%, but careful: that bar is a different lab and brain area, so part of the difference may be the lab. The thin white sliver is 2.5% overshoot.</aside>
+  <div class="legend"><span><i style="background:var(--rescued)"></i>Rescued 36.8% → 57.1%</span><span><i style="background:var(--unclear)"></i>Unclear</span><span><i style="background:var(--persistent)"></i>Persistent 43.1% → 23.7%</span></div>
+  <aside class="notes">5:00. Not a clean time course: the two bars are different experiments and regions, so part of the difference is the lab. The direction is still clear: longer recovery, more reversal. The white sliver at 6 h is 2.5% overshoot.</aside>
 </section>
 
 <section class="slide" data-section="Analysis and Interpretation">
-  <h2>The bigger the change, the less likely sleep undoes it</h2>
+  <h2>RQ2. Larger changes persist more often</h2>
   <div class="cols">
     <div><b>32.1%</b><span style="height:56%"></span></div>
     <div><b>48.5%</b><span style="height:84.5%"></span></div>
-    <div><b>52%</b><span style="height:90.6%"></span></div>
+    <div><b>52.0%</b><span style="height:90.6%"></span></div>
     <div><b>57.4%</b><span style="height:100%"></span></div>
   </div>
-  <div class="cols" style="height:auto;margin-top:-32px"><p class="muted" style="text-align:center">under 1.2×</p><p class="muted" style="text-align:center">1.2 to 1.4×</p><p class="muted" style="text-align:center">1.4 to 2×</p><p class="muted" style="text-align:center">over 2×</p></div>
-  <p class="muted">Still off after 2 h, by size of change. Mann–Whitney p = 6.8 × 10⁻²¹</p>
-  <aside class="notes">5:35. My own finding beyond the paper. Small nudges mostly settle; big swings stick. Also: genes turned down are harder to fix than genes turned up, 47% versus 40% still off (odds ratio 1.45).</aside>
+  <div class="cols" style="height:auto;margin-top:-32px"><p class="muted c">&lt; 1.2×<br>n 1,990</p><p class="muted c">1.2–1.4×<br>n 1,990</p><p class="muted c">1.4–2×<br>n 880</p><p class="muted c">&gt; 2×<br>n 216</p></div>
+  <p class="muted">Persistent after 2 h by size of the 5 h change. Mann–Whitney p = 6.8 × 10⁻²¹. Down-regulated genes persist more than up (47.4% vs 39.5%, OR 1.45)</p>
+  <aside class="notes">5:30. This goes beyond the paper. Median absolute log2 fold change is 0.338 for persistent genes and 0.271 for rescued. One caveat: larger changes also have more power to stay significant, so part of this could be statistical, not biological.</aside>
 </section>
 
 <section class="slide" data-section="Analysis and Interpretation">
-  <h2>What the gene groups do</h2>
-  <table class="table">
-    <tr><td><span class="dot" style="background:var(--persistent)"></span>Still off, turned down</td><td>Making cholesterol</td></tr>
-    <tr><td><span class="dot" style="background:var(--persistent)"></span>Still off, turned up</td><td>Folding and repairing proteins, stress hormones</td></tr>
-    <tr><td><span class="dot" style="background:var(--rescued)"></span>Rescued</td><td>Packing DNA (chromatin)</td></tr>
-    <tr><td><span class="dot" style="background:var(--recovery)"></span>New after sleep</td><td>Building parts of mitochondria</td></tr>
+  <h2>RQ3. Top enriched term per group</h2>
+  <table class="table tight">
+    <tr><th>Group</th><th>Term</th><th class="r">Overlap</th><th class="r">p adj</th></tr>
+    <tr><td>Persistent, down</td><td>Cholesterol biosynthesis</td><td class="r">11 / 26</td><td class="r">3.2 × 10⁻⁴</td></tr>
+    <tr><td>Persistent, up</td><td>Protein processing in ER</td><td class="r">34 / 162</td><td class="r">4.5 × 10⁻⁷</td></tr>
+    <tr><td>Persistent at both</td><td>Protein processing in ER</td><td class="r">16 / 162</td><td class="r">5.4 × 10⁻⁴</td></tr>
+    <tr><td>Rescued, up</td><td>Chromatin remodeling</td><td class="r">87 / 822</td><td class="r">3.2 × 10⁻³</td></tr>
+    <tr><td>Recovery-only, up</td><td>Mitochondrial translation</td><td class="r">10 / 83</td><td class="r">7.9 × 10⁻⁴</td></tr>
   </table>
-  <p class="muted">398 genes stay off even after 6 h of sleep; their clearest group processes proteins in the cell’s ER</p>
-  <aside class="notes">6:05. RQ3. Enrichment asks whether a group holds more genes from a known pathway than chance (GO, KEGG, Reactome; course week 3). 398 genes are still off after both 2 and 6 hours; their top group is protein processing in the endoplasmic reticulum (KEGG, p = 5.4 × 10⁻⁴).</aside>
+  <aside class="notes">6:00. g:Profiler with the expressed genes as background. Sources: cholesterol and mitochondrial translation are Reactome, ER processing is KEGG, chromatin remodeling is GO biological process. "Persistent at both" means still changed after 2 h and after 6 h. 398 genes stay changed after both 2 h and 6 h of recovery; their top term is again ER protein processing, consistent with Naidoo 2005.</aside>
 </section>
 
 <section class="slide" data-section="Analysis and Interpretation">
-  <h2>Checked against the published study</h2>
+  <h2>Comparison with Popescu 2025</h2>
   <table class="table">
-    <tr><th>Finding</th><th>Popescu et al. 2025</th></tr>
-    <tr><td>Cholesterol genes stay down</td><td class="accent" style="color:var(--rescued)">Reproduced</td></tr>
+    <tr><th>Published claim</th><th>This analysis</th></tr>
+    <tr><td>Cholesterol genes stay down</td><td style="color:var(--rescued)">Reproduced</td></tr>
     <tr><td>Stress-response genes stay up</td><td style="color:var(--rescued)">Reproduced</td></tr>
-    <tr><td>Recovery sleep affects mitochondria</td><td style="color:var(--rescued)">Reproduced</td></tr>
-    <tr><td>Rescued genes include chromatin, redox, DNA repair</td><td class="muted">Partly: chromatin only</td></tr>
+    <tr><td>Recovery sleep induces mitochondrial genes</td><td style="color:var(--rescued)">Reproduced</td></tr>
+    <tr><td>Rescued: chromatin, redox, DNA repair</td><td class="muted">Chromatin only</td></tr>
+    <tr><td>About half of genes changed at 5 h</td><td class="muted">31.5%</td></tr>
   </table>
-  <aside class="notes">6:30. This is the correctness check: the same data has a published answer. Three and a half of four claims match. The paper used a stronger normalisation (RUVs), which likely explains the missing redox and DNA-repair signal and why they find about half the genes changed versus my third.</aside>
+  <aside class="notes">6:30. The authors used RUVs normalisation to remove unwanted variation; I used plain DESeq2. Removing noise raises power, which likely explains both the higher count of changed genes and the extra rescued terms.</aside>
 </section>
 
 <section class="slide" data-section="Analysis and Interpretation">
-  <h2>What it suggests</h2>
-  <ul class="bullets">
-    <li>Fast genes reset fast: activity alarms like Arc calm within hours</li>
-    <li>Slow repairs take longer: protein repair and cholesterol stay off</li>
-    <li>Part of it may be stress from being kept awake, not lost sleep</li>
-    <li>Sleep does its own work: 685 genes change only during sleep</li>
-  </ul>
-  <aside class="notes">7:00. Interpretation, tied to earlier work: Naidoo 2005 on protein folding, Mackiewicz 2007 on sleep and building large molecules. Stress genes like Fkbp5 stay up, which the original authors also flag. These fit the data but do not prove cause.</aside>
+  <h2>Interpretation and limits</h2>
+  <table class="table tight">
+    <tr><th>Reading</th><th>Caveat</th></tr>
+    <tr><td>Fast genes such as <i>Arc</i> reset in 2 h</td><td>Single time point per lab</td></tr>
+    <tr><td>ER stress and cholesterol need longer</td><td>Experiments differ in region</td></tr>
+    <tr><td>Some may be handling stress (<i>Fkbp5</i>)</td><td>No stress-only control</td></tr>
+    <tr><td>685 genes respond to sleep itself</td><td>RNA, not protein or behaviour</td></tr>
+  </table>
+  <p class="muted">Male mice only. “Not significant” is treated as unclear, not as baseline</p>
+  <aside class="notes">7:00. Each interpretation is paired with what would weaken it. These fit Naidoo 2005 and Mackiewicz 2007 but the data are correlational.</aside>
 </section>
 
 <section class="slide divider" data-section="Visuals and Delivery">
   <h2>Visuals and Delivery</h2><div class="rule"></div>
-  <p class="lead muted">Unsleep, the website</p>
-  <aside class="notes">7:25. Section 4 of 5. Switch to the live site now if the room allows; otherwise use the next slides.</aside>
+  <aside class="notes">7:30. Section 4 of 5. Switch to the live site if possible; these slides are the fallback.</aside>
 </section>
 
 <section class="slide" data-section="Visuals and Delivery">
-  <h2>One chart, told in five steps</h2>
+  <h2>Each gene is a star; changed genes light up</h2>
   <div class="row" style="gap:40px">
-    <figure class="grow"><img class="shot" src="img/step-awake.png" alt="After 5 hours awake, thousands of genes move off the baseline"><figcaption class="muted" style="margin-top:20px">5 h awake: genes leave the baseline</figcaption></figure>
-    <figure class="grow"><img class="shot" src="img/step-still-off.png" alt="After 2 hours of sleep, 2,187 genes are still off"><figcaption class="muted" style="margin-top:20px">After sleep: what is still off</figcaption></figure>
+    <figure class="grow"><img class="shot" src="img/story-night.png" alt="Night sky of 16,624 genes after 5 hours awake, with changed genes lit in coral"><figcaption class="muted cap">5 h awake: 5,110 lit</figcaption></figure>
+    <figure class="grow"><img class="shot" src="img/story-teams.png" alt="The 34 protein repair genes joined as a constellation"><figcaption class="muted cap">A pathway drawn as a constellation</figcaption></figure>
   </div>
-  <aside class="notes">7:30. Each dot is a gene. The bottom line is the baseline, meaning normal; it is the site's signature and also in the logo. Steps bring one group into focus and dim the rest. Every step has a plain sentence, with statistics one click away.</aside>
+  <aside class="notes">7:35. The story scrolls through nine steps. Scrolling scrubs time: hours awake, then hours of sleep, and stars dim as genes recover. Pathway groups from the enrichment are drawn as constellations.</aside>
 </section>
 
 <section class="slide" data-section="Visuals and Delivery">
-  <h2>Look up any gene, by mouse or human name</h2>
-  <img class="shot" src="img/lookup.png" alt="Homer1 gene card with its timeline and each mouse's value" style="max-height:640px;object-fit:cover;object-position:top">
-  <aside class="notes">8:00. Live demo: type HOMER1, the human name. Every mouse gene is linked to its human version (homology, course week 6). The timeline shows the gene against normal; each dot on the right is one mouse.</aside>
+  <h2>Same points, rearranged as a volcano plot</h2>
+  <div class="row" style="gap:40px">
+    <figure class="grow"><img class="shot" src="img/story-chart.png" alt="Stars move into a volcano plot of log2 fold change against certainty"><figcaption class="muted cap">Story ends on the standard chart</figcaption></figure>
+    <figure class="grow"><img class="shot" src="img/playground.png" alt="Playground with the cholesterol genes highlighted and a timeline control"><figcaption class="muted cap">Playground: scrub time, pick a gene</figcaption></figure>
+  </div>
+  <aside class="notes">8:05. The stars animate into a volcano plot so lay viewers and scientists see the same data. The playground has a timeline from 0 to 7 hours, a sky or chart switch, team filters and gene search by mouse or human symbol.</aside>
 </section>
 
 <section class="slide" data-section="Visuals and Delivery">
-  <h2>Design choices for clarity</h2>
-  <ul class="bullets">
-    <li>Plain sentence first, statistics one click away</li>
-    <li>Coral and blue: readable with colour blindness</li>
-    <li>16,000 points drawn on canvas, no server needed</li>
-    <li>Every number on the site comes from the pipeline</li>
-  </ul>
-  <aside class="notes">8:35. Mention the threshold sliders on the How it works page: moving them re-sorts all genes live, using the same rules as the Python code.</aside>
+  <h2>Design decisions</h2>
+  <table class="table">
+    <tr><th>Decision</th><th>Reason</th></tr>
+    <tr><td>One number and one sentence per step</td><td>Statistics sit behind “What does that mean?”</td></tr>
+    <tr><td>Coral against blue</td><td>Distinct for common colour blindness</td></tr>
+    <tr><td>16,624 points on one canvas</td><td>Stays smooth; no server needed</td></tr>
+    <tr><td>Numbers read from pipeline output</td><td>Slides, site and code cannot drift apart</td></tr>
+  </table>
+  <aside class="notes">8:35. The How it works page has threshold sliders: changing FDR or adding a fold-change cutoff re-sorts every gene in the browser with the same rule as the Python code.</aside>
 </section>
 
 <section class="slide" data-section="Q&amp;A">
-  <h2>What this cannot tell you</h2>
-  <ul class="bullets">
-    <li>Mice only, and only males</li>
-    <li>The 2 h and 6 h results come from different labs</li>
-    <li>Not significant is not the same as back to normal</li>
-    <li>Gene activity is not protein or behaviour</li>
+  <h2>References</h2>
+  <ul class="refs">
+    <li>Popescu A et al. <i>Physiol Genomics</i> 2025;57:431–445. GEO GSE237419</li>
+    <li>Cirelli C, Gutierrez CM, Tononi G. <i>Neuron</i> 2004;41:35–43</li>
+    <li>Naidoo N et al. <i>J Neurochem</i> 2005;92:1150–1157</li>
+    <li>Maret S et al. <i>PNAS</i> 2007;104:20090–20095</li>
+    <li>Mackiewicz M et al. <i>Physiol Genomics</i> 2007;31:441–457</li>
+    <li>Love MI, Huber W, Anders S. <i>Genome Biol</i> 2014;15:550</li>
+    <li>Muzellec B et al. <i>Bioinformatics</i> 2023;39:btad547</li>
+    <li>Kolberg L et al. <i>Nucleic Acids Res</i> 2023;51:W207–W212</li>
   </ul>
-  <aside class="notes">9:05. Owning the limits up front makes the questions easier.</aside>
+  <aside class="notes">9:00. Full list with Ford 2024 is in the README.</aside>
 </section>
 
 <section class="slide divider" data-section="Q&amp;A">
   <h2>Questions</h2><div class="rule"></div>
-  <p class="lead">Catch-up sleep resets the alarms. Repair takes longer</p>
+  <p class="lead">2 h of recovery sleep reverses about a third of the changes; ER stress and cholesterol genes stay changed</p>
   <p class="muted">github.com/EshaalB/unsleep</p>
-  <aside class="notes">9:20. Close with the one-line answer, then take questions. Likely questions are in PRESENTATION.md.</aside>
+  <aside class="notes">9:10. Restate the answer, then take questions. Likely questions and answers are in PRESENTATION.md.</aside>
 </section>
 
 </div>
